@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<title>Releases de Operações · BPMRv</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚔</text></svg>">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+
+<style>
+:root {
+    --bg: #F3F5F9; --surface: #FFFFFF; --surface-2: #F8FAFC;
+    --ink: #0F172A; --ink-2: #334155; --muted: #64748B; --faint: #94A3B8;
+    --line: #E2E8F0; --line-2: #CBD5E1;
+    --navy: #0F172A; --navy-2: #1E293B;
+    --sin: #DC2626; --sin-soft: #FEF2F2; --sin-line: #FECACA; --sin-ink: #991B1B;
+    --alc: #D97706; --alc-soft: #FFFBEB; --alc-line: #FDE68A; --alc-ink: #92400E;
+    --ok: #059669; --ok-soft: #ECFDF5; --ok-line: #A7F3D0; --ok-ink: #065F46;
+    --azul: #1D4ED8; --azul-soft: #EFF6FF; --azul-line: #BFDBFE;
+    --r: 12px; --r-lg: 16px;
+    --sh-1: 0 1px 2px rgba(15,23,42,.05), 0 1px 3px rgba(15,23,42,.04);
+    --sh-2: 0 8px 22px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.06);
+    --sh-3: 0 18px 40px rgba(15,23,42,.24), 0 4px 10px rgba(15,23,42,.10);
+    --appbar-h: 58px;
+    --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-num: 'Barlow Condensed', 'Inter', system-ui, sans-serif;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-t: env(safe-area-inset-top, 0px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font); font-size: 14px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(108px + var(--safe-b));
+}
+body.travado { overflow: hidden; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: .55; cursor: default; }
+.hidden { display: none !important; }
+:focus-visible { outline: 2px solid #2563EB; outline-offset: 2px; }
+.num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ───── Barra superior ───── */
+.appbar { position: sticky; top: 0; z-index: 30; background: var(--navy); color: #fff; padding-top: var(--safe-t); box-shadow: 0 6px 18px rgba(15,23,42,.18); }
+.appbar-in { max-width: 1280px; margin: 0 auto; height: var(--appbar-h); padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 11px; min-width: 0; background: none; border: 0; padding: 0; text-align: left; color: inherit; }
+.logo { width: 38px; height: 38px; border-radius: 12px; flex: none; display: grid; place-items: center; background: linear-gradient(145deg, #1E293B, #0B1220); border: 1px solid #334155; color: #FBBF24; }
+.brand .titulo { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; white-space: nowrap; }
+.brand .titulo span { color: #94A3B8; font-weight: 600; }
+.status { margin: 4px 0 0; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #94A3B8; min-width: 0; }
+.status-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #64748B; flex: none; }
+.dot[data-s="ok"] { background: #34D399; box-shadow: 0 0 0 3px rgba(52,211,153,.18); }
+.dot[data-s="sync"] { background: #FBBF24; animation: pulsar 1.2s infinite; }
+.dot[data-s="off"], .dot[data-s="local"] { background: #FBBF24; }
+.dot[data-s="erro"] { background: #F87171; }
+@keyframes pulsar { 50% { opacity: .35; } }
+.acoes-top { display: flex; align-items: center; gap: 8px; }
+.icon-top { width: 40px; height: 40px; border-radius: 12px; flex: none; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff; transition: background .15s; }
+.icon-top:hover { background: rgba(255,255,255,.16); }
+.icon-top[aria-busy="true"] .ic { animation: girar .9s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.btn-novo-top { display: none; }
+@media (min-width: 760px) {
+    .btn-novo-top { display: inline-flex; height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid #F59E0B; background: #FBBF24; color: #1C1917; font-size: 12.5px; font-weight: 800; align-items: center; gap: 6px; }
+    .btn-novo-top:hover { background: #F59E0B; }
+    .btn-novo-top .ic { stroke-width: 2.6; }
+}
+
+/* ───── Conteúdo ───── */
+.wrap { max-width: 1280px; margin: 0 auto; padding: 14px 16px 0; }
+.view[hidden] { display: none !important; }
+.aviso-local { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--alc-soft); border: 1px solid var(--alc-line); color: var(--alc-ink); font-size: 12.5px; margin-bottom: 12px; }
+.aviso-local .ic { width: 17px; height: 17px; margin-top: 1px; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; height: 36px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 7px; transition: background .18s, color .18s, border-color .18s; }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(15,23,42,.2); }
+.chip .n { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #F1F5F9; color: var(--ink-2); }
+.chip[aria-pressed="true"] .n { background: rgba(255,255,255,.18); color: #fff; }
+.pt { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.pt-ativo { background: #10B981; } .pt-futuro { background: #3B82F6; } .pt-enc { background: #94A3B8; }
+
+.lbl { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+.input, .select, .textarea { width: 100%; height: 46px; padding: 0 13px; border-radius: var(--r); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 600; transition: border-color .15s, box-shadow .15s; -webkit-appearance: none; appearance: none; min-width: 0; }
+.select { padding-right: 38px; text-overflow: ellipsis; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 16px; }
+.textarea { height: auto; min-height: 84px; padding: 11px 13px; font-weight: 500; resize: vertical; line-height: 1.4; }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: #64748B; box-shadow: 0 0 0 3px rgba(100,116,139,.18); }
+.input.invalido, .select.invalido { border-color: #F87171; box-shadow: 0 0 0 3px rgba(248,113,113,.15); }
+::placeholder { color: var(--faint); font-weight: 500; }
+input[type=search]::-webkit-search-cancel-button { display: none; }
+input[type=date] { min-height: 46px; }
+input[type=date]::-webkit-date-and-time-value { text-align: left; }
+.dica { margin: 5px 0 0; font-size: 11.5px; color: var(--muted); }
+
+/* Busca */
+.toolbar { position: sticky; top: calc(var(--appbar-h) + var(--safe-t)); z-index: 20; margin: 12px -16px 0; padding: 10px 16px; background: rgba(243,245,249,.9); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
+.busca { position: relative; display: block; }
+.busca > .ic { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--faint); width: 17px; height: 17px; pointer-events: none; }
+.busca .input { padding-left: 40px; height: 44px; font-weight: 500; border-color: var(--line); box-shadow: var(--sh-1); }
+
+/* Segmentado */
+.seg-grupo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; padding: 3px; border-radius: 13px; background: #E2E8F0; }
+.seg { height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; min-width: 0; padding: 0 4px; transition: background .18s, color .18s; }
+.seg .ic { width: 16px; height: 16px; }
+.seg[aria-pressed="true"], .seg[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(15,23,42,.14); }
+.seg .cnt { font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.6); color: var(--ink-2); }
+#cntPend { min-width: 20px; height: 20px; display: inline-grid; place-items: center; padding: 0 6px; background: var(--sin); color: #fff; font-family: var(--font); font-size: 11px; line-height: 1; }
+@media (max-width: 420px) { .seg .ic { display: none; } .seg { font-size: 12.5px; } }
+
+/* ───── Cartões de operação ───── */
+.grid-ops { display: grid; gap: 12px; margin-top: 6px; }
+@media (min-width: 760px) { .grid-ops { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@media (min-width: 1180px) { .grid-ops { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.op { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px 14px 12px 18px; box-shadow: var(--sh-1); display: flex; flex-direction: column; gap: 11px; overflow: hidden; min-width: 0; transition: box-shadow .15s, border-color .15s; }
+.op:hover { box-shadow: var(--sh-2); border-color: var(--line-2); }
+.op::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c); }
+.ativo { --c: #10B981; } .futuro { --c: #3B82F6; } .encerrado { --c: #94A3B8; }
+.op-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.op-nome { margin: 0; font-size: 15px; font-weight: 800; line-height: 1.28; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.op-ed { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
+.st { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border: 1px solid transparent; white-space: nowrap; }
+.st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.st-ativo { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+.st-futuro { background: #EFF6FF; color: #1D4ED8; border-color: #BFDBFE; }
+.st-encerrado { background: #F1F5F9; color: #475569; border-color: #E2E8F0; }
+.op-per { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+.op-per .datas { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink-2); }
+.op-per .datas .ic { width: 15px; height: 15px; color: var(--faint); }
+.op-per .rel { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.barra { height: 6px; background: #EEF2F6; border-radius: 9px; overflow: hidden; }
+.barra span { display: block; height: 100%; background: var(--c, var(--navy)); border-radius: 9px; transition: width .3s; }
+.barra-info { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: var(--muted); font-weight: 600; }
+.mini-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ms { padding: 7px 9px; border-radius: 10px; background: var(--surface-2); border: 1px solid #EEF2F6; min-width: 0; }
+.ms b { display: block; font-family: var(--font-num); font-size: 22px; font-weight: 800; line-height: 1; }
+.ms span { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms.alerta { background: var(--alc-soft); border-color: var(--alc-line); }
+.ms.alerta b { color: var(--alc-ink); }
+.ms.cheio { background: var(--ok-soft); border-color: var(--ok-line); }
+.ms.cheio b { color: var(--ok-ink); }
+.op-acoes { display: flex; gap: 6px; align-items: center; padding-top: 11px; border-top: 1px solid #EEF2F6; margin-top: auto; }
+.ac { height: 36px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-size: 12px; font-weight: 700; color: var(--ink-2); display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; transition: filter .15s, background .15s; }
+.ac:hover { filter: brightness(.97); }
+.ac .ic { width: 15px; height: 15px; }
+.ac.pri { background: var(--navy); border-color: var(--navy); color: #fff; }
+.ac.amb { background: #FFFBEB; color: #92400E; border-color: #FDE68A; }
+.ac.ico { width: 36px; padding: 0; justify-content: center; }
+.ac.del { color: #991B1B; }
+.ac-dir { margin-left: auto; display: flex; gap: 6px; }
+
+/* ───── Detalhe da operação ───── */
+.op-cab { display: flex; align-items: flex-start; gap: 10px; }
+.voltar { width: 40px; height: 40px; flex: none; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; color: var(--ink-2); box-shadow: var(--sh-1); }
+.voltar .ic { transform: rotate(90deg); }
+.op-cab h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; overflow-wrap: anywhere; }
+.op-cab .sub { margin-top: 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.op-cab .menu { margin-left: auto; display: flex; gap: 6px; flex: none; }
+.resumo { margin-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 560px) { .resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rs { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; box-shadow: var(--sh-1); min-width: 0; }
+.rs b { display: block; font-family: var(--font-num); font-size: 28px; font-weight: 800; line-height: 1; }
+.rs span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+.abas-op { margin-top: 14px; }
+
+.filtros-linha { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.filtros-linha .select { height: 42px; font-size: 14px; }
+
+.dia-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 2px; margin: 16px 0 8px; }
+.dia-head h3 { margin: 0; font-size: 12px; font-weight: 800; color: var(--ink-2); letter-spacing: .02em; text-transform: uppercase; }
+.dia-head span { font-size: 11px; font-weight: 700; color: var(--faint); }
+.dia-itens { display: grid; gap: 10px; }
+@media (min-width: 760px) { .dia-itens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1180px) { .dia-itens { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.card { position: relative; display: block; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px 14px 11px 18px; box-shadow: var(--sh-1); overflow: hidden; transition: border-color .15s, box-shadow .15s, transform .1s; min-width: 0; }
+.card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--navy); }
+.card:hover { border-color: var(--line-2); box-shadow: var(--sh-2); }
+.card:active { transform: scale(.99); }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.card-top h4 { margin: 0; font-size: 14.5px; font-weight: 800; text-transform: uppercase; overflow-wrap: anywhere; }
+.badge { display: inline-flex; align-items: center; min-height: 23px; padding: 2px 8px; border-radius: 7px; font-size: 11px; font-weight: 800; letter-spacing: .02em; border: 1px solid var(--line); background: #F1F5F9; color: var(--ink); white-space: nowrap; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.tag { display: inline-flex; align-items: center; gap: 5px; height: 25px; padding: 0 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); max-width: 100%; }
+.tag b { font-family: var(--font-num); font-size: 15px; font-weight: 800; color: var(--ink); }
+.tag.res { background: var(--azul-soft); border-color: var(--azul-line); color: #1E3A8A; }
+.tag.res b { color: #1E3A8A; }
+.card-foot { margin-top: 9px; padding-top: 8px; border-top: 1px solid #EEF2F6; display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
+.card-foot b { color: var(--ink-2); }
+
+/* Consolidado */
+.cons-ctrl { display: grid; gap: 10px; margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 12px; box-shadow: var(--sh-1); }
+.cons-ctrl .grid2 .input, .cons-ctrl .grid2 .select { height: 42px; font-size: 14px; }
+.cons-acoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cons-acoes .btn { height: 44px; padding: 0 8px; font-size: 12px; }
+@media (max-width: 420px) { .cons-acoes { grid-template-columns: 1fr 1fr; } .cons-acoes .btn:first-child { grid-column: 1 / -1; } }
+.secao { margin-top: 16px; }
+.secao-tit { display: flex; align-items: center; gap: 8px; margin: 0 2px 8px; font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); }
+.secao-tit::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.totais { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .totais { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .totais { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.tot { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; box-shadow: var(--sh-1); min-width: 0; }
+.tot b { display: block; font-family: var(--font-num); font-size: 32px; font-weight: 800; line-height: 1; }
+.tot span { display: block; font-size: 11.5px; font-weight: 600; color: var(--muted); margin-top: 5px; line-height: 1.3; }
+.tot.zero b { color: var(--faint); }
+.tot.destaque { border-color: var(--azul-line); background: linear-gradient(180deg, #fff, var(--azul-soft)); }
+.tot.destaque b { color: var(--azul); }
+
+.tabela-box { margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--sh-1); overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 12.5px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #EEF2F6; text-align: right; white-space: nowrap; }
+th { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; background: var(--surface-2); vertical-align: bottom; white-space: normal; min-width: 74px; max-width: 110px; line-height: 1.25; }
+td { font-family: var(--font-num); font-size: 16px; font-weight: 700; }
+td.z { color: #CBD5E1; }
+th:first-child, td:first-child { position: sticky; left: 0; text-align: left; background: var(--surface); z-index: 1; font-family: var(--font); font-size: 12.5px; font-weight: 800; min-width: 120px; box-shadow: 1px 0 0 var(--line); }
+th:first-child { background: var(--surface-2); }
+tfoot td { background: var(--navy); color: #fff; border: 0; }
+tfoot td:first-child { background: var(--navy); color: #fff; }
+.ros { margin-top: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* Pendências */
+.pend-dia { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; box-shadow: var(--sh-1); display: grid; gap: 8px; }
+.pend-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pend-top h4 { margin: 0; font-size: 13.5px; font-weight: 800; }
+.pend-top .q { font-family: var(--font-num); font-size: 18px; font-weight: 800; }
+.pend-dia.completo { border-color: var(--ok-line); }
+.pend-dia.completo .q { color: var(--ok-ink); }
+.faltam { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.faltam small { font-size: 11px; font-weight: 700; color: var(--muted); }
+.falta { height: 30px; padding: 0 10px; border-radius: 8px; border: 1px dashed #FCA5A5; background: var(--sin-soft); color: var(--sin-ink); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+.falta .ic { width: 13px; height: 13px; stroke-width: 2.6; }
+.falta:hover { background: #FEE2E2; }
+.tudo-ok { font-size: 12px; font-weight: 700; color: var(--ok-ink); display: flex; align-items: center; gap: 5px; }
+.tudo-ok .ic { width: 15px; height: 15px; }
+.lista-pend { display: grid; gap: 8px; margin-top: 12px; }
+@media (min-width: 900px) { .lista-pend { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Painel de envios */
+.env-nav { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; margin-top: 12px; align-items: center; }
+.env-nav .voltar { width: 44px; height: 44px; }
+.env-nav .voltar:disabled { opacity: .35; }
+.env-nav .prox .ic { transform: rotate(-90deg); }
+.env-nav .select { height: 44px; font-size: 15px; text-transform: capitalize; }
+.env-resumo { margin-top: 10px; background: var(--surface); border: 1px solid var(--sin-line); border-radius: 14px; padding: 11px 13px; display: grid; gap: 8px; box-shadow: var(--sh-1); }
+.env-resumo > div:first-child { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.env-resumo b { font-size: 34px; font-weight: 800; line-height: 1; }
+.env-resumo b small { font-size: 20px; color: var(--muted); }
+.env-resumo span { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.env-resumo strong { color: var(--sin-ink); }
+.env-resumo.completo { border-color: var(--ok-line); background: var(--ok-soft); }
+.env-resumo.completo b { color: var(--ok-ink); }
+.env-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+@media (min-width: 640px) { .env-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .env-grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.env { display: flex; align-items: center; gap: 9px; min-height: 62px; padding: 9px 10px; border-radius: 14px; border: 1.5px solid; text-align: left; min-width: 0; transition: transform .1s, filter .15s; }
+.env:active { transform: scale(.97); }
+.env:hover { filter: brightness(.98); }
+.env-ic { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #fff; }
+.env-ic .ic { width: 17px; height: 17px; stroke-width: 3; }
+.env-txt { min-width: 0; }
+.env-txt b { display: block; font-size: 14px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.env-txt small { display: block; font-size: 11px; font-weight: 600; margin-top: 2px; line-height: 1.25; overflow-wrap: anywhere; }
+.env.enviou { background: var(--ok-soft); border-color: #6EE7B7; color: var(--ok-ink); }
+.env.enviou .env-ic { background: #10B981; }
+.env.falta { background: var(--sin-soft); border-color: #FCA5A5; color: var(--sin-ink); }
+.env.falta .env-ic { background: var(--sin); }
+.hist { display: grid; gap: 6px; }
+.hist-dia { display: grid; grid-template-columns: 54px minmax(0, 1fr) 46px; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); text-align: left; }
+.hist-dia.atual { border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy); }
+.hist-data { font-family: var(--font-num); font-size: 18px; font-weight: 800; line-height: 1; }
+.hist-data small { display: block; font-family: var(--font); font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+.hist-pontos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; }
+.hist-pontos i { height: 16px; border-radius: 4px; }
+.hist-pontos i.v { background: #10B981; }
+.hist-pontos i.r { background: #F87171; }
+.hist-q { text-align: right; font-family: var(--font-num); font-size: 17px; font-weight: 800; color: var(--sin-ink); }
+.hist-q.ok { color: var(--ok-ink); }
+
+/* Modelos */
+.lista-modelos { display: grid; gap: 6px; }
+.mod { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.mod b { display: block; font-size: 13.5px; font-weight: 800; overflow-wrap: anywhere; }
+.mod small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+.mod button { width: 36px; height: 36px; flex: none; border-radius: 9px; border: 1px solid var(--sin-line); background: var(--surface); color: var(--sin-ink); display: grid; place-items: center; }
+.mod button .ic { width: 15px; height: 15px; }
+
+/* Seleção de bases na operação */
+.bases-sel { display: flex; flex-wrap: wrap; gap: 6px; }
+.bsel { height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.bsel .ic { width: 14px; height: 14px; stroke-width: 3; display: none; }
+.bsel[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.bsel[aria-pressed="true"] .ic { display: block; color: #34D399; }
+.bases-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.link-btn { border: 0; background: none; padding: 4px 0; font-size: 12.5px; font-weight: 800; color: var(--azul); }
+
+/* Vazio / skeleton */
+.vazio { text-align: center; padding: 34px 18px; background: var(--surface); border: 1px dashed var(--line-2); border-radius: var(--r-lg); color: var(--muted); grid-column: 1 / -1; margin-top: 12px; }
+.vazio .ic { width: 30px; height: 30px; color: var(--faint); margin-bottom: 6px; }
+.vazio b { display: block; color: var(--ink-2); font-size: 14px; margin-bottom: 3px; }
+.vazio p { margin: 0; font-size: 12.5px; }
+.vazio .btn { margin-top: 12px; height: 42px; }
+.vazio.erro { border-style: solid; border-color: var(--sin-line); background: var(--sin-soft); color: var(--sin-ink); }
+.sk { border-radius: 8px; background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%); background-size: 200% 100%; animation: brilho 1.4s infinite; }
+@keyframes brilho { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ───── Botões ───── */
+.btn { height: 48px; padding: 0 18px; border-radius: 13px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 800; letter-spacing: .02em; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background .15s, border-color .15s, transform .1s; }
+.btn:hover { background: var(--surface-2); border-color: var(--faint); }
+.btn:active { transform: scale(.97); }
+.btn .ic { width: 17px; height: 17px; }
+.btn-pri { flex: 1; background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: 0 6px 14px rgba(15,23,42,.2); }
+.btn-pri:hover { background: var(--navy-2); border-color: var(--navy-2); }
+.btn-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn-ok:hover { background: #047857; border-color: #047857; }
+.btn-dan { background: var(--sin-soft); border-color: var(--sin-line); color: var(--sin-ink); }
+.btn-dan-cheio { flex: 1; background: var(--sin); border-color: var(--sin); color: #fff; }
+.btn-peq { height: 38px; padding: 0 12px; font-size: 12px; border-radius: 10px; }
+
+/* Botão flutuante */
+.fab { position: fixed; right: 16px; bottom: calc(18px + var(--safe-b)); z-index: 40; height: 56px; padding: 0 22px 0 17px; border-radius: 18px; border: 1px solid #334155; background: var(--navy); color: #fff; display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 800; letter-spacing: .03em; box-shadow: var(--sh-3); transition: padding .25s ease, gap .25s ease, transform .1s; }
+.fab .ic { width: 22px; height: 22px; color: #FBBF24; stroke-width: 2.6; }
+.fab-txt { max-width: 170px; overflow: hidden; white-space: nowrap; transition: max-width .25s ease, opacity .2s; }
+.fab.compacto { padding: 0 16px; gap: 0; }
+.fab.compacto .fab-txt { max-width: 0; opacity: 0; }
+.fab:active { transform: scale(.94); }
+@media (min-width: 760px) { .fab { display: none; } }
+
+/* ───── Janelas ───── */
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgba(9,13,22,.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); display: flex; align-items: flex-end; justify-content: center; animation: surgir .2s ease; }
+.overlay.centro { align-items: center; padding: 20px; z-index: 60; }
+.sheet { width: 100%; max-height: 94vh; max-height: 94dvh; background: var(--surface); border-radius: 22px 22px 0 0; box-shadow: var(--sh-3); display: flex; flex-direction: column; overflow: hidden; animation: subir .28s cubic-bezier(.2,.9,.3,1); margin: 0; }
+.sheet-handle { width: 40px; height: 4px; border-radius: 9px; background: #CBD5E1; margin: 8px auto 0; flex: none; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 18px 12px; border-bottom: 1px solid var(--line); flex: none; }
+.sheet-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+.sheet-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.x { width: 38px; height: 38px; border-radius: 11px; border: 0; background: #F1F5F9; color: var(--muted); display: grid; place-items: center; flex: none; }
+.x:hover { background: #E2E8F0; color: var(--ink); }
+.sheet-body { padding: 16px 18px; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; flex: 1; align-content: start; }
+.sheet-foot { flex: none; display: flex; gap: 10px; padding: 12px 18px calc(12px + var(--safe-b)); border-top: 1px solid var(--line); background: var(--surface-2); }
+@media (min-width: 640px) {
+    .overlay { align-items: center; padding: 20px; }
+    .sheet { max-width: 560px; border-radius: 22px; max-height: 92vh; }
+    .sheet.larga { max-width: 680px; }
+    .sheet-handle { display: none; }
+    .sheet-head { padding-top: 16px; }
+    .sheet-foot { padding-bottom: 14px; }
+}
+@keyframes subir { from { transform: translateY(36px); opacity: .5; } }
+@keyframes surgir { from { opacity: 0; } }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bloco { padding: 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); display: grid; gap: 10px; }
+.erro-form { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--sin-ink); background: var(--sin-soft); border: 1px solid var(--sin-line); border-radius: 10px; padding: 8px 10px; }
+.ok-form { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ok-ink); background: var(--ok-soft); border: 1px solid var(--ok-line); border-radius: 10px; padding: 8px 10px; }
+.alerta-form { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--alc-ink); background: var(--alc-soft); border: 1px solid var(--alc-line); border-radius: 10px; padding: 8px 10px; display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.alerta-form button { height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--alc); background: var(--alc); color: #fff; font-size: 12px; font-weight: 800; }
+
+/* Colar release */
+.colar { border: 1.5px dashed #86EFAC; background: linear-gradient(180deg, #F0FDF4, #ECFDF5); border-radius: 16px; padding: 12px; display: grid; gap: 9px; }
+.colar-tit { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; color: var(--ok-ink); }
+.colar-tit .ic { width: 17px; height: 17px; }
+.colar .textarea { min-height: 70px; font-size: 13px; background: #fff; border-color: #BBF7D0; }
+.colar-acoes { display: flex; gap: 8px; }
+.colar-acoes .btn { height: 42px; font-size: 12.5px; }
+
+/* Campos do release */
+.data-rapida { display: flex; gap: 6px; margin-top: 6px; }
+.data-rapida button { height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.grupo-ind { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.grupo-ind h3 { margin: 0; padding: 9px 12px; font-size: 11px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-2); background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.ind { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 8px 7px 12px; border-bottom: 1px solid #EEF2F6; }
+.ind:last-child { border-bottom: 0; }
+.ind label { font-size: 13.5px; font-weight: 600; color: var(--ink-2); line-height: 1.3; min-width: 0; }
+.ind.preenchido label { color: var(--ink); font-weight: 700; }
+.ind.lido { background: #F0FDF4; }
+.stepper { display: flex; align-items: center; height: 44px; width: 138px; flex: none; border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; background: var(--surface); }
+.stepper button { width: 40px; height: 100%; border: 0; background: transparent; font-size: 20px; font-weight: 700; color: var(--ink-2); flex: none; }
+.stepper button:active { background: #E2E8F0; }
+.stepper input { flex: 1; min-width: 0; width: 100%; height: 100%; border: 0; background: transparent; text-align: center; font-family: var(--font-num); font-size: 21px; font-weight: 800; color: var(--ink); }
+.stepper input:focus { outline: none; background: #F8FAFC; }
+.stepper:focus-within { border-color: #64748B; box-shadow: 0 0 0 3px rgba(100,116,139,.18); }
+
+/* Editor de indicadores */
+.ind-ed-lista { display: grid; gap: 8px; }
+.ie { display: grid; gap: 6px; padding: 9px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.ie .input, .ie .select { height: 40px; font-size: 14px; }
+.ie-linha { display: grid; grid-template-columns: minmax(0, 1fr) 106px auto; gap: 6px; align-items: center; padding-left: 26px; }
+.ie-btns button:disabled { opacity: .35; }
+.ie-btns { display: flex; gap: 4px; }
+.ie-btns button { width: 34px; height: 40px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); display: grid; place-items: center; }
+.ie-btns button .ic { width: 15px; height: 15px; }
+.ie-btns .del { color: var(--sin-ink); }
+.ie-num { font-size: 10.5px; font-weight: 800; color: var(--faint); }
+.ind-ed-acoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.modelo-txt { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; min-height: 340px; background: var(--surface-2); font-weight: 500; white-space: pre; }
+
+.dialogo { width: 100%; max-width: 360px; background: var(--surface); border-radius: 20px; padding: 20px; box-shadow: var(--sh-3); animation: subir .22s cubic-bezier(.2,.9,.3,1); }
+.dialogo h2 { margin: 0; font-size: 17px; font-weight: 800; }
+.dialogo p { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.dialogo .acoes { display: flex; gap: 8px; margin-top: 18px; }
+.dialogo .btn { flex: 1; height: 44px; }
+
+.toast { position: fixed; left: 16px; right: 16px; bottom: calc(88px + var(--safe-b)); z-index: 70; max-width: 440px; margin: 0 auto; background: var(--navy); color: #fff; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--sh-3); font-size: 13px; font-weight: 500; border: 1px solid #1E293B; animation: subir .25s ease; }
+.toast button { flex: none; border: 0; border-radius: 8px; padding: 7px 10px; background: #1E293B; color: #FBBF24; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+@media (min-width: 760px) { .toast { bottom: 28px; } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+        <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+        <symbol id="i-sync" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+        <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+        <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+        <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="m2 2 20 20M8.5 16.5a5 5 0 0 1 7 0M2 8.82a15 15 0 0 1 4.17-2.65M10.66 5c4.01-.36 8.14.9 11.34 3.76M16.85 11.25a10 10 0 0 1 2.22 1.68M5 13a10 10 0 0 1 5.24-2.76M12 20h.01"/></symbol>
+        <symbol id="i-lista" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+        <symbol id="i-soma" viewBox="0 0 24 24"><path d="M18 7V4H6l6 8-6 8h12v-3"/></symbol>
+        <symbol id="i-alerta" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+        <symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h8M8 9h2"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></symbol>
+        <symbol id="i-engr" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
+        <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    </defs>
+</svg>
+
+<header class="appbar">
+    <div class="appbar-in">
+        <button type="button" class="brand" id="btnTopo" title="Voltar ao início">
+            <span class="logo" aria-hidden="true"><svg class="ic"><use href="#i-escudo"/></svg></span>
+            <span>
+                <span class="titulo">Releases <span>· Operações BPMRv</span></span>
+                <span class="status" role="status" aria-live="polite"><span id="statusDot" class="dot"></span><span id="statusTxt" class="status-txt">Conectando…</span></span>
+            </span>
+        </button>
+        <div class="acoes-top">
+            <button type="button" class="icon-top" id="btnBases" aria-label="Bases Operacionais" title="Bases Operacionais"><svg class="ic"><use href="#i-engr"/></svg></button>
+            <button type="button" class="icon-top" id="btnSync" aria-label="Sincronizar" title="Sincronizar"><svg class="ic"><use href="#i-sync"/></svg></button>
+            <button type="button" class="btn-novo-top" id="btnAcaoTop"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Nova operação</span></button>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+    <div id="avisoLocal" class="aviso-local hidden"><svg class="ic" aria-hidden="true"><use href="#i-alerta"/></svg><span><b>Modo local:</b> os dados ficam salvos só neste navegador. Para usar no celular e no computador ao mesmo tempo, cole a URL do Apps Script em <code>API_URL</code> no início do código.</span></div>
+
+    <!-- ═════ LISTA DE OPERAÇÕES ═════ -->
+    <section class="view" id="viewLista">
+        <div class="chips" id="filtros" role="group" aria-label="Filtrar por situação">
+            <button type="button" class="chip" data-f="todas" aria-pressed="true">Todas <span class="n" id="n_todas">0</span></button>
+            <button type="button" class="chip" data-f="ativo" aria-pressed="false"><span class="pt pt-ativo"></span>Em andamento <span class="n" id="n_ativo">0</span></button>
+            <button type="button" class="chip" data-f="futuro" aria-pressed="false"><span class="pt pt-futuro"></span>Em breve <span class="n" id="n_futuro">0</span></button>
+            <button type="button" class="chip" data-f="encerrado" aria-pressed="false"><span class="pt pt-enc"></span>Encerradas <span class="n" id="n_encerrado">0</span></button>
+        </div>
+        <div class="toolbar">
+            <label class="busca">
+                <span class="sr-only">Buscar operação</span>
+                <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="busca" type="search" class="input" placeholder="Buscar operação pelo nome…" autocomplete="off" enterkeyhint="search">
+            </label>
+        </div>
+        <div class="grid-ops" id="lista" aria-live="polite"></div>
+    </section>
+
+    <!-- ═════ DETALHE DA OPERAÇÃO ═════ -->
+    <section class="view" id="viewOp" hidden>
+        <div id="opCab"></div>
+        <div class="seg-grupo abas-op" role="tablist" aria-label="Seções da operação">
+            <button type="button" class="seg" role="tab" data-aba="env" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Envios <span class="cnt" id="cntPend">0</span></button>
+            <button type="button" class="seg" role="tab" data-aba="lanc" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-lista"/></svg>Lançamentos</button>
+            <button type="button" class="seg" role="tab" data-aba="cons" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-soma"/></svg>Consolidado</button>
+        </div>
+        <div id="opConteudo"></div>
+    </section>
+</main>
+
+<button id="fab" type="button" class="fab"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="fab-txt" id="fabTxt">Nova operação</span></button>
+
+<!-- ═════ Cadastro / edição de operação ═════ -->
+<div id="modalOp" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="opFormTit">
+    <form id="formOp" class="sheet larga" novalidate>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="opFormTit">Nova operação</h2><p id="opFormSub">Dados gerais e indicadores do release</p></div>
+            <button type="button" class="x" data-fechar="modalOp" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body">
+            <div class="grid2" style="grid-template-columns:minmax(0,3fr) minmax(0,1fr)">
+                <div><label for="opNome" class="lbl">Nome da operação</label><input id="opNome" class="input" placeholder="Ex.: Força Total" autocomplete="off"></div>
+                <div><label for="opEdicao" class="lbl">Edição</label><input id="opEdicao" class="input" placeholder="34" inputmode="numeric" autocomplete="off"></div>
+            </div>
+            <div>
+                <div class="grid2">
+                    <div><label for="opInicio" class="lbl">Início</label><input id="opInicio" type="date" class="input"></div>
+                    <div><label for="opFim" class="lbl">Término</label><input id="opFim" type="date" class="input"></div>
+                </div>
+                <p class="dica" id="opDicaDatas"></p>
+            </div>
+            <div><label for="opMissao" class="lbl">Missão</label><textarea id="opMissao" class="textarea" rows="3" placeholder="Objetivo e diretrizes da operação…"></textarea></div>
+
+            <div class="bloco">
+                <div class="bases-cab">
+                    <span class="lbl" style="margin:0">Bases participantes · <span id="opBasesInfo"></span></span>
+                    <button type="button" class="link-btn" id="btnTodasBases">Marcar todas</button>
+                </div>
+                <div class="bases-sel" id="opBasesSel" role="group" aria-label="Bases participantes"></div>
+                <p class="dica" style="margin:0">Toque para incluir ou tirar uma base. Só as bases marcadas aparecem no painel de envios e nas pendências.</p>
+            </div>
+
+            <div class="bloco">
+                <div>
+                    <span class="lbl" style="margin:0">Indicadores do release</span>
+                    <p class="dica" style="margin-top:3px">Cada indicador vira um campo no lançamento e uma linha no modelo do release. A seção agrupa os campos (ex.: Efetivo e meios, Resultados).</p>
+                </div>
+                <div class="ind-ed-acoes">
+                    <select id="usarModelo" class="select" style="height:40px;font-size:13.5px;flex:1;min-width:180px" aria-label="Usar um modelo de indicadores"></select>
+                    <button type="button" class="btn btn-peq" id="btnSalvarModelo" style="height:40px"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Salvar como modelo</button>
+                    <button type="button" class="btn btn-peq" id="btnGerenciarModelos" style="height:40px"><svg class="ic" aria-hidden="true"><use href="#i-engr"/></svg>Gerenciar modelos</button>
+                </div>
+                <div class="ind-ed-lista" id="indEdLista"></div>
+                <button type="button" class="btn btn-peq" id="btnAddInd"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Adicionar indicador</button>
+            </div>
+            <datalist id="dlSecoes"></datalist>
+            <p id="opErro" class="erro-form hidden"></p>
+        </div>
+        <div class="sheet-foot">
+            <button type="button" class="btn" data-fechar="modalOp">Cancelar</button>
+            <button type="submit" class="btn btn-pri" id="btnSalvarOp"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Salvar operação</span></button>
+        </div>
+    </form>
+</div>
+
+<!-- ═════ Lançamento de release ═════ -->
+<div id="modalRel" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="relFormTit">
+    <form id="formRel" class="sheet" novalidate>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="relFormTit">Lançar release</h2><p id="relFormSub"></p></div>
+            <button type="button" class="x" data-fechar="modalRel" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body">
+            <div class="colar" id="boxColar">
+                <span class="colar-tit"><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg>Colar o release do WhatsApp</span>
+                <div class="colar-acoes">
+                    <button type="button" class="btn btn-ok" id="btnColar" style="flex:1"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Colar e preencher</button>
+                    <button type="button" class="btn btn-peq" id="btnLimparTexto" style="height:48px">Limpar</button>
+                </div>
+                <textarea id="relTexto" class="textarea" placeholder="No computador: Ctrl+V aqui. No celular: “Colar e preencher” ou toque e segure aqui e escolha Colar. Os campos se preenchem sozinhos."></textarea>
+                <button type="button" class="link-btn hidden" id="btnLer" style="justify-self:start;color:var(--ok-ink)">Ler o texto de novo</button>
+                <p id="relLeitura" class="hidden"></p>
+            </div>
+
+            <div>
+                <label for="relBase" class="lbl">BOPRv (Base)</label>
+                <select id="relBase" class="select"></select>
+            </div>
+            <div>
+                <label for="relData" class="lbl">Data (QTR)</label>
+                <div style="display:flex;gap:8px;align-items:center">
+                    <input id="relData" type="date" class="input" style="flex:1">
+                    <div class="data-rapida" style="margin:0"><button type="button" data-dia="-1" style="height:46px">Ontem</button><button type="button" data-dia="0" style="height:46px">Hoje</button></div>
+                </div>
+            </div>
+            <p id="relDuplicado" class="alerta-form hidden"></p>
+            <div><label for="relRo" class="lbl">Registros de Ocorrência (nº RO)</label><input id="relRo" class="input" placeholder="Ex.: 123/2026, 456/2026" autocomplete="off"></div>
+            <div id="relCampos" style="display:grid;gap:12px"></div>
+            <div><label for="relObs" class="lbl">Observações (opcional)</label><textarea id="relObs" class="textarea" rows="2" placeholder="Algum destaque do dia…"></textarea></div>
+            <p id="relErro" class="erro-form hidden"></p>
+        </div>
+        <div class="sheet-foot">
+            <button type="button" class="btn btn-dan hidden" id="btnExcluirRel" aria-label="Excluir lançamento"><svg class="ic"><use href="#i-lixo"/></svg></button>
+            <button type="button" class="btn" data-fechar="modalRel">Cancelar</button>
+            <button type="submit" class="btn btn-pri" id="btnSalvarRel"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Salvar release</span></button>
+        </div>
+    </form>
+</div>
+
+<!-- ═════ Texto (modelo de release / relatório) ═════ -->
+<div id="modalTexto" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="txtTit">
+    <div class="sheet">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="txtTit"></h2><p id="txtSub"></p></div>
+            <button type="button" class="x" data-fechar="modalTexto" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body"><textarea id="txtConteudo" class="textarea modelo-txt" spellcheck="false"></textarea></div>
+        <div class="sheet-foot">
+            <button type="button" class="btn" data-fechar="modalTexto">Fechar</button>
+            <button type="button" class="btn btn-pri" id="btnCopiarTxt"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copiar texto</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═════ Bases Operacionais ═════ -->
+<div id="modalBases" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="basesTit">
+    <form id="formBases" class="sheet" novalidate>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="basesTit">Bases Operacionais</h2><p>Uma base por linha, na ordem em que devem aparecer</p></div>
+            <button type="button" class="x" data-fechar="modalBases" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body">
+            <textarea id="basesTexto" class="textarea" rows="13" style="font-size:15px;line-height:1.7"></textarea>
+            <p class="dica">Escreva como as equipes informam no campo “BOPRv” do release; acentos e maiúsculas não importam. Em cada operação você escolhe quais destas bases participam.</p>
+            <p id="basesErro" class="erro-form hidden"></p>
+        </div>
+        <div class="sheet-foot">
+            <button type="button" class="btn" data-fechar="modalBases">Cancelar</button>
+            <button type="submit" class="btn btn-pri" id="btnSalvarBases"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Salvar bases</button>
+        </div>
+    </form>
+</div>
+
+<!-- ═════ Modelos de indicadores ═════ -->
+<div id="modalModelo" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modeloTit" style="z-index:55">
+    <form id="formModelo" class="sheet" novalidate>
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-head">
+            <div><h2 id="modeloTit">Salvar como modelo</h2><p id="modeloSub"></p></div>
+            <button type="button" class="x" data-fechar="modalModelo" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="sheet-body">
+            <div id="modeloCampoNome">
+                <label for="modeloNome" class="lbl">Nome do modelo</label>
+                <input id="modeloNome" class="input" placeholder="Ex.: Operação Rodovia Segura" autocomplete="off">
+                <p class="dica">Se já existir um modelo com esse nome, ele será atualizado.</p>
+            </div>
+            <p id="modeloErro" class="erro-form hidden"></p>
+            <div>
+                <span class="lbl">Modelos salvos</span>
+                <div id="listaModelos" class="lista-modelos"></div>
+            </div>
+        </div>
+        <div class="sheet-foot">
+            <button type="button" class="btn" data-fechar="modalModelo">Cancelar</button>
+            <button type="submit" class="btn btn-pri" id="btnConfirmaModelo"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Salvar modelo</button>
+        </div>
+    </form>
+</div>
+
+<!-- Confirmação -->
+<div id="modalConfirma" class="overlay centro hidden">
+    <div role="alertdialog" aria-modal="true" aria-labelledby="confTitulo" class="dialogo">
+        <h2 id="confTitulo"></h2><p id="confTexto"></p>
+        <div class="acoes"><button type="button" id="confNao" class="btn">Cancelar</button><button type="button" id="confSim" class="btn btn-pri"></button></div>
+    </div>
+</div>
+
+<div id="toast" role="status" class="toast hidden"><span id="toastTxt"></span><button type="button" id="toastAcao" class="hidden"></button></div>
+
+<script>
+'use strict';
+/* ══════════════════════════════════════════════════════════════
+   CONFIGURAÇÃO
+   Cole entre as aspas a URL do App da Web do Apps Script (termina em /exec).
+   Deixando vazio, o sistema funciona em MODO LOCAL (dados só neste navegador).
+   ══════════════════════════════════════════════════════════════ */
+const API_URL = 'https://script.google.com/macros/s/AKfycbyOZ9DEnTWiFWt-ThtlJfyOyWfIg89sy84PF6nyH-X809G9q9p14KM8vAIcJD4jMzRVdA/exec';
+
+const CACHE_KEY = 'releases_bpmrv_cache_v1';
+const LOCAL_KEY = 'releases_bpmrv_local_v1';
+const MODO_LOCAL = !API_URL;
+
+/* ========= Utilitários ========= */
+const $ = id => document.getElementById(id);
+const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const semAcento = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const pad = n => String(n).padStart(2, '0');
+const icone = id => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
+const novoId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const DIA = 86400000;
+const hoje = new Date();
+const hojeN = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+
+function criarDataLocal(str) {
+    if (!str) return new Date(NaN);
+    let s = String(str).trim();
+    if (s.includes('T')) s = s.split('T')[0];
+    if (s.includes('-')) { const [a, m, d] = s.split('-'); return new Date(+a, +m - 1, +d); }
+    if (s.includes('/')) { let [d, m, a] = s.split('/'); a = +a < 100 ? 2000 + +a : +a; return new Date(a, +m - 1, +d); }
+    return new Date(s);
+}
+const valida = d => d instanceof Date && !isNaN(d);
+const fmtBR = d => valida(d) ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}` : '--/--/----';
+const fmtCurto = d => valida(d) ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}` : '--/--';
+const paraISO = d => valida(d) ? `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}` : '';
+const diasEntre = (a, b) => Math.round((b - a) / DIA);
+const hojeISO = paraISO(hojeN);
+const somarDias = (iso, n) => { const d = criarDataLocal(iso); d.setDate(d.getDate() + n); return paraISO(d); };
+const SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const fmtDiaLongo = iso => { const d = criarDataLocal(iso); return `${SEMANA[d.getDay()]}, ${fmtBR(d)}`; };
+const fmtNum = n => (Number(n) || 0).toLocaleString('pt-BR', { maximumFractionDigits: 3 });
+const normTexto = s => semAcento(s).replace(/[^a-z0-9]+/g, ' ').trim();
+// Números de RO no formato 123/2026 (aceita espaços: 123 / 2026)
+const RO_RE = /\b\d{1,7}\s*\/\s*\d{2,4}\b/g;
+const extrairROs = s => (String(s ?? '').match(RO_RE) || []).map(x => x.replace(/\s+/g, ''));
+
+/* ========= Modelo da Operação Força Total ========= */
+const SECOES_PADRAO = ['Efetivo e meios', 'Ações operacionais', 'Resultados'];
+const MODELO_FT = [
+    ['Efetivo e meios', 'Efetivo empregado'], ['Efetivo e meios', 'Viaturas empregadas'],
+    ['Ações operacionais', 'Pessoas abordadas'], ['Ações operacionais', 'Carros abordados'], ['Ações operacionais', 'Motos abordadas'],
+    ['Resultados', 'Prisões em flagrante'], ['Resultados', "TCO's lavrados"], ['Resultados', 'Pessoas conduzidas à Delegacia de Polícia'],
+    ['Resultados', 'Adolescentes apreendidos'], ['Resultados', 'Mandados judiciais cumpridos'], ['Resultados', 'Apreensões de drogas (kg)', true],
+    ['Resultados', 'Veículos autuados'], ['Resultados', 'Veículos apreendidos'], ['Resultados', 'Veículos recuperados'], ['Resultados', 'Armas de fogo apreendidas']
+];
+const BASES_PADRAO = ['Amambai', 'Angélica', 'Bonito', 'Chapadão do Sul', 'Dourados', 'Maracaju', 'Nova Andradina', 'Paranaíba', 'Ponta Porã', 'Sede', 'Três Lagoas', 'TOR'];
+
+function emojiSecao(secao) {
+    const s = semAcento(secao);
+    if (s.includes('efetivo') || s.includes('meios')) return '👮‍♂️';
+    if (s.includes('acao') || s.includes('acoes')) return '📍';
+    if (s.includes('resultado')) return '⚖️';
+    if (s.includes('fiscaliz') || s.includes('transito')) return '🚦';
+    if (s.includes('apreens')) return '📦';
+    return '📌';
+}
+const ehResultado = secao => semAcento(secao).includes('resultado');
+
+/* ========= Estado ========= */
+let db = { operacoes: [], releases: [], bases: [], modelos: [] };
+let carregado = false, carregando = false, ultimaSync = 0;
+let filtroStatus = 'todas', termo = '';
+let opId = null, aba = 'env';
+let fBase = '', fData = '';
+let cons = { per: 'tudo', de: '', ate: '', base: '' };
+
+function setStatus(estado, texto) { $('statusDot').dataset.s = estado; $('statusTxt').textContent = texto; }
+const horaAgora = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+/* ========= Normalização dos dados ========= */
+function parseJSON(v, padrao) {
+    if (v && typeof v === 'object') return v;
+    try { return v ? JSON.parse(v) : padrao; } catch (e) { return padrao; }
+}
+function isoDe(v) { const d = criarDataLocal(v); return valida(d) ? paraISO(d) : ''; }
+
+function normOp(o) {
+    const op = { ...o, indicadores: parseJSON(o.indicadores, []), bases: parseJSON(o.bases, []) };
+    op.inicio = isoDe(op.inicio); op.fim = isoDe(op.fim);
+    op._ini = criarDataLocal(op.inicio); op._fim = criarDataLocal(op.fim);
+    if (hojeN < op._ini) op.status = 'futuro';
+    else if (hojeN > op._fim) op.status = 'encerrado';
+    else op.status = 'ativo';
+    op._busca = semAcento(`${op.nome} ${op.edicao}`);
+    return op;
+}
+function normRel(r) {
+    let base = String(r.base || '');
+    // Lançamentos antigos (BOp 01…): usa o nome que veio no BOPRv
+    if (!db.bases.includes(base)) base = casarBase(r.boprv, db.bases) || casarBase(base, db.bases) || base;
+    return { ...r, base, data: isoDe(r.data), valores: parseJSON(r.valores, {}) };
+}
+
+// Reconhece o nome da base escrito de vários jeitos (sem acento, com "BOPRv", abreviado…)
+function casarBase(valor, bases) {
+    const v = normTexto(valor).replace(/^(boprv|bop|base|bpmrv|bpm rv)\s+/, '').trim();
+    if (!v) return '';
+    let b = bases.find(x => normTexto(x) === v);
+    if (b) return b;
+    const cerc = ` ${v} `;
+    b = bases.slice().sort((a, c) => c.length - a.length).find(x => cerc.includes(` ${normTexto(x)} `));
+    if (b) return b;
+    if (v.length >= 4) { b = bases.find(x => normTexto(x).startsWith(v) || normTexto(x).includes(v)); if (b) return b; }
+    let melhor = 0, achada = '';
+    bases.forEach(x => { const s = semelhanca(x, v); if (s > melhor) { melhor = s; achada = x; } });
+    return melhor >= 0.5 ? achada : '';
+}
+// Bases que participam da operação (lista vazia = todas)
+const opBases = op => (op && Array.isArray(op.bases) && op.bases.length) ? db.bases.filter(b => op.bases.includes(b)).concat(op.bases.filter(b => !db.bases.includes(b))) : db.bases;
+
+function processarDados(d) {
+    const b = parseJSON(d.bases, []);
+    const antigas = Array.isArray(b) && b.length && b.every(x => /^BOp \d+$/i.test(String(x)));
+    db.bases = Array.isArray(b) && b.length && !antigas ? b.map(String) : BASES_PADRAO.slice();
+    const m = parseJSON(d.modelos, []);
+    db.modelos = Array.isArray(m) ? m.filter(x => x && x.nome && Array.isArray(x.indicadores)) : [];
+    db.operacoes = (d.operacoes || []).map(normOp);
+    db.releases = (d.releases || []).map(normRel);
+    carregado = true;
+    render();
+}
+
+/* ========= Armazenamento (Apps Script ou local) ========= */
+function lerLocal() {
+    try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || { operacoes: [], releases: [], bases: [] }; }
+    catch (e) { return { operacoes: [], releases: [], bases: [] }; }
+}
+// Mesma lógica do Code.gs, para o modo local
+function aplicarAcao(d, p) {
+    const agora = new Date().toISOString();
+    const upsert = (lista, obj) => {
+        const i = lista.findIndex(x => x.id === obj.id);
+        if (i >= 0) lista[i] = { ...lista[i], ...obj, atualizado_em: agora };
+        else lista.push({ ...obj, registrado_em: agora, atualizado_em: agora });
+    };
+    if (p.acao === 'salvarOperacao') upsert(d.operacoes, p.operacao);
+    else if (p.acao === 'excluirOperacao') { d.operacoes = d.operacoes.filter(o => o.id !== p.id); d.releases = d.releases.filter(r => r.op_id !== p.id); }
+    else if (p.acao === 'salvarRelease') upsert(d.releases, p.release);
+    else if (p.acao === 'excluirRelease') d.releases = d.releases.filter(r => r.id !== p.id);
+    else if (p.acao === 'salvarBases') d.bases = p.bases;
+    else if (p.acao === 'salvarModelos') d.modelos = p.modelos;
+    return d;
+}
+
+async function apiLer() {
+    if (MODO_LOCAL) return lerLocal();
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 25000);
+    try {
+        const r = await fetch(API_URL + '?acao=dados', { signal: ctrl.signal, cache: 'no-store' });
+        return await r.json();
+    } finally { clearTimeout(t); }
+}
+
+async function apiGravar(payload) {
+    if (MODO_LOCAL) {
+        const d = aplicarAcao(lerLocal(), payload);
+        try { localStorage.setItem(LOCAL_KEY, JSON.stringify(d)); } catch (e) { throw new Error('Não foi possível salvar neste navegador.'); }
+        return d;
+    }
+    if (!navigator.onLine) throw new Error('Sem conexão com a internet.');
+    // text/plain evita a verificação prévia (CORS) do navegador; o Apps Script devolve os dados atualizados.
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.erro || 'A planilha recusou a gravação.');
+    return d;
+}
+
+async function gravar(payload) {
+    setStatus('sync', 'Gravando…');
+    try {
+        const d = await apiGravar(payload);
+        processarDados(d);
+        guardarCache(d);
+        ultimaSync = Date.now();
+        setStatus(MODO_LOCAL ? 'local' : 'ok', MODO_LOCAL ? 'Modo local · salvo neste aparelho' : `Salvo às ${horaAgora()}`);
+        return true;
+    } catch (e) {
+        console.error(e);
+        setStatus('erro', 'Falha ao gravar');
+        throw e;
+    }
+}
+function guardarCache(d) { if (MODO_LOCAL) return; try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) { } }
+
+async function carregarDados({ silencioso = false } = {}) {
+    if (carregando) return;
+    carregando = true;
+    $('btnSync').setAttribute('aria-busy', 'true');
+    if (!silencioso) setStatus('sync', 'Sincronizando…');
+    try {
+        const d = await apiLer();
+        guardarCache(d);
+        processarDados(d);
+        ultimaSync = Date.now();
+        setStatus(MODO_LOCAL ? 'local' : 'ok', MODO_LOCAL ? 'Modo local · dados neste aparelho' : `Sincronizado às ${horaAgora()}`);
+    } catch (e) {
+        console.error(e);
+        setStatus(navigator.onLine ? 'erro' : 'off', navigator.onLine ? 'Falha ao sincronizar · dados salvos' : 'Sem conexão · dados salvos');
+        if (!carregado) renderErro();
+    } finally {
+        carregando = false;
+        $('btnSync').removeAttribute('aria-busy');
+    }
+}
+
+/* ========= Consultas ========= */
+const opAtual = () => db.operacoes.find(o => o.id === opId);
+const relsDe = id => db.releases.filter(r => r.op_id === id);
+function basesDe(rels, op) {
+    const lista = opBases(op);
+    const extra = [...new Set(rels.map(r => r.base))].filter(b => b && !lista.includes(b));
+    return [...lista, ...extra];
+}
+// Dias mostrados no painel de envios: do início até hoje (ou até o último lançamento)
+function diasEnvio(op) {
+    const ultimo = relsDe(op.id).reduce((m, r) => r.data > m ? r.data : m, '');
+    let fim = op.fim < hojeISO ? op.fim : hojeISO;
+    if (ultimo > fim) fim = ultimo;
+    const dias = [];
+    for (let d = op.inicio; d && d <= fim; d = somarDias(d, 1)) { dias.push(d); if (dias.length > 400) break; }
+    return dias;
+}
+function enviosDoDia(op, data) {
+    const rels = relsDe(op.id).filter(r => r.data === data);
+    return opBases(op).map(b => ({ base: b, rel: rels.find(r => r.base === b) || null }));
+}
+function diasEsperados(op) {
+    // Dias já vencidos da operação (até hoje), do mais recente para o mais antigo
+    if (op.status === 'futuro') return [];
+    const fim = op.status === 'encerrado' ? op.fim : hojeISO;
+    const dias = [];
+    for (let d = fim; d >= op.inicio; d = somarDias(d, -1)) { dias.push(d); if (dias.length > 400) break; }
+    return dias;
+}
+function pendencias(op) {
+    const rels = relsDe(op.id);
+    const chave = new Set(rels.map(r => `${r.data}|${r.base}`));
+    return diasEsperados(op).map(d => ({ data: d, faltam: opBases(op).filter(b => !chave.has(`${d}|${b}`)) }));
+}
+function totalPendentes(op) {
+    // Não conta o dia de hoje como pendente: os releases chegam depois das 23h59
+    return pendencias(op).filter(p => p.data !== hojeISO).reduce((s, p) => s + p.faltam.length, 0);
+}
+
+/* ========= Lista de operações ========= */
+const PESO = { ativo: 1, futuro: 2, encerrado: 3 };
+function ordenarOps(a, b) {
+    if (PESO[a.status] !== PESO[b.status]) return PESO[a.status] - PESO[b.status];
+    if (a.status === 'futuro') return a._ini - b._ini;
+    if (a.status === 'ativo') return a._fim - b._fim;
+    return b._fim - a._fim;
+}
+function textoRelativo(op) {
+    if (op.status === 'ativo') { const d = diasEntre(hojeN, op._fim); return d === 0 ? 'Termina hoje' : d === 1 ? 'Termina amanhã' : `Termina em ${d} dias`; }
+    if (op.status === 'futuro') { const d = diasEntre(hojeN, op._ini); return d === 1 ? 'Começa amanhã' : `Começa em ${d} dias`; }
+    const d = diasEntre(op._fim, hojeN); return d === 1 ? 'Encerrou ontem' : `Encerrou há ${d} dias`;
+}
+function progresso(op) {
+    if (op.status === 'futuro') return 0;
+    if (op.status !== 'ativo') return 100;
+    const total = diasEntre(op._ini, op._fim) + 1;
+    return Math.round(((diasEntre(op._ini, hojeN) + 1) / total) * 100);
+}
+const ST_TXT = { ativo: 'Em andamento', futuro: 'Em breve', encerrado: 'Encerrada' };
+function tituloOp(op) { return `${op.nome}${op.edicao ? ` · ${edicaoTxt(op.edicao)}` : ''}`; }
+function edicaoTxt(e) { e = String(e || '').trim(); if (!e) return ''; if (/^\d+$/.test(e)) e += 'ª'; return /ed/i.test(e) ? e : `${e} edição`; }
+
+function cardOp(op) {
+    const rels = relsDe(op.id);
+    const dias = diasEntre(op._ini, op._fim) + 1;
+    const p = progresso(op);
+    const pend = totalPendentes(op);
+    const ontem = somarDias(hojeISO, -1);
+    const refDia = op.status === 'encerrado' ? op.fim : (ontem < op.inicio ? hojeISO : ontem);
+    const doDia = new Set(rels.filter(r => r.data === refDia).map(r => r.base)).size;
+    const rotDia = refDia === hojeISO ? 'bases hoje' : refDia === ontem ? 'bases ontem' : `bases ${fmtCurto(criarDataLocal(refDia))}`;
+    const nB = opBases(op).length;
+    const stats = op.status === 'futuro' ? '' : `<div class="mini-stats">
+        <div class="ms"><b>${rels.length}</b><span>releases</span></div>
+        <div class="ms ${doDia >= nB ? 'cheio' : ''}"><b>${doDia}/${nB}</b><span>${rotDia}</span></div>
+        <div class="ms ${pend ? 'alerta' : 'cheio'}"><b>${pend}</b><span>pendentes</span></div>
+    </div>`;
+    return `<article class="op ${op.status}">
+        <div class="op-top">
+            <div><h3 class="op-nome">${esc(op.nome)}</h3>${op.edicao ? `<span class="op-ed">${esc(edicaoTxt(op.edicao))}</span>` : ''}</div>
+            <span class="st st-${op.status}">${ST_TXT[op.status]}</span>
+        </div>
+        <div>
+            <div class="op-per"><span class="datas">${icone('i-cal')}${fmtBR(op._ini)} a ${fmtBR(op._fim)}</span><span class="rel">${textoRelativo(op)}</span></div>
+            <div class="barra" style="margin-top:8px"><span style="width:${p}%"></span></div>
+            <div class="barra-info"><span>${p}% do período</span><span>${dias} ${dias === 1 ? 'dia' : 'dias'} · ${nB === db.bases.length ? 'todas as bases' : `${nB} ${nB === 1 ? 'base' : 'bases'}`}</span></div>
+        </div>
+        ${stats}
+        <div class="op-acoes">
+            <button type="button" class="ac pri" data-acao="abrir" data-id="${esc(op.id)}">${icone('i-lista')}Abrir</button>
+            <button type="button" class="ac amb" data-acao="modelo" data-id="${esc(op.id)}" title="Texto do release para as equipes">${icone('i-doc')}Modelo</button>
+            <span class="ac-dir">
+                <button type="button" class="ac ico" data-acao="editar" data-id="${esc(op.id)}" aria-label="Editar ${esc(op.nome)}" title="Editar">${icone('i-lapis')}</button>
+                <button type="button" class="ac ico del" data-acao="excluir" data-id="${esc(op.id)}" aria-label="Excluir ${esc(op.nome)}" title="Excluir">${icone('i-lixo')}</button>
+            </span>
+        </div>
+    </article>`;
+}
+
+function vazio(icon, titulo, texto, extra = '', classe = '') {
+    return `<div class="vazio ${classe}">${icone(icon)}<b>${titulo}</b><p>${texto}</p>${extra}</div>`;
+}
+
+function renderLista() {
+    const cont = { todas: db.operacoes.length, ativo: 0, futuro: 0, encerrado: 0 };
+    db.operacoes.forEach(o => cont[o.status]++);
+    Object.entries(cont).forEach(([k, v]) => { $(`n_${k}`).textContent = v; });
+    $$('#filtros .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === filtroStatus)));
+    const q = semAcento(termo);
+    const lista = db.operacoes.filter(o => (filtroStatus === 'todas' || o.status === filtroStatus) && (!q || o._busca.includes(q))).sort(ordenarOps);
+    if (!lista.length) {
+        $('lista').innerHTML = !db.operacoes.length
+            ? vazio('i-inbox', 'Nenhuma operação cadastrada', 'Cadastre a operação e os indicadores que as equipes vão informar no release.', `<button type="button" class="btn btn-pri" data-nova-op>${icone('i-plus')}Nova operação</button>`)
+            : vazio('i-search', 'Nenhuma operação encontrada', 'Ajuste a busca ou o filtro de situação.');
+        return;
+    }
+    $('lista').innerHTML = lista.map(cardOp).join('');
+}
+function renderErro() {
+    $('lista').innerHTML = vazio('i-wifi-off', 'Não foi possível carregar', 'Verifique a conexão e toque em sincronizar.', `<button type="button" class="btn" data-sync>Tentar novamente</button>`, 'erro');
+}
+function renderSkeleton() {
+    const b = () => `<div class="op" style="--c:#E2E8F0"><div class="sk" style="height:16px;width:70%"></div><div class="sk" style="height:12px;width:45%"></div><div class="sk" style="height:6px;width:100%"></div><div class="sk" style="height:44px;width:100%"></div></div>`;
+    $('lista').innerHTML = b() + b() + b();
+}
+
+/* ========= Detalhe da operação ========= */
+function renderOp() {
+    const op = opAtual();
+    if (!op) return;
+    const rels = relsDe(op.id);
+    const pend = totalPendentes(op);
+    const diasDec = op.status === 'futuro' ? 0 : op.status === 'encerrado' ? diasEntre(op._ini, op._fim) + 1 : diasEntre(op._ini, hojeN) + 1;
+    const total = diasEntre(op._ini, op._fim) + 1;
+    const bOp = opBases(op);
+    const esperados = diasEsperados(op).filter(d => d !== hojeISO).length * bOp.length;
+    const recebidosEsp = new Set(rels.filter(r => r.data < hojeISO && bOp.includes(r.base)).map(r => `${r.data}|${r.base}`)).size;
+    const cobertura = esperados ? Math.round(recebidosEsp / esperados * 100) : (rels.length ? 100 : 0);
+
+    $('opCab').innerHTML = `<div class="op-cab">
+        <button type="button" class="voltar" data-voltar aria-label="Voltar para as operações">${icone('i-chev')}</button>
+        <div style="min-width:0">
+            <h1>${esc(op.nome)}${op.edicao ? ` <span style="color:var(--muted);font-weight:700">· ${esc(edicaoTxt(op.edicao))}</span>` : ''}</h1>
+            <div class="sub"><span class="st st-${op.status}">${ST_TXT[op.status]}</span><span>${fmtBR(op._ini)} a ${fmtBR(op._fim)}</span><span>· ${(() => { const fora = db.bases.filter(b => !bOp.includes(b)); return !fora.length ? 'todas as bases' : `${bOp.length} de ${db.bases.length} bases (sem ${esc(fora.join(', '))})`; })()}</span></div>
+        </div>
+        <div class="menu">
+            <button type="button" class="ac ico amb" data-acao="modelo" data-id="${esc(op.id)}" aria-label="Modelo do release" title="Modelo do release">${icone('i-doc')}</button>
+            <button type="button" class="ac ico" data-acao="editar" data-id="${esc(op.id)}" aria-label="Editar operação" title="Editar operação">${icone('i-lapis')}</button>
+        </div>
+    </div>
+    ${op.missao ? `<p class="dica" style="margin:10px 2px 0;font-size:12.5px;white-space:pre-line">${esc(op.missao)}</p>` : ''}
+    <div class="resumo">
+        <div class="rs"><b>${diasDec}/${total}</b><span>dias decorridos</span></div>
+        <div class="rs"><b>${rels.length}</b><span>releases lançados</span></div>
+        <div class="rs"><b style="color:${cobertura >= 100 ? 'var(--ok-ink)' : 'inherit'}">${cobertura}%</b><span>cobertura das bases</span></div>
+        <div class="rs"><b style="color:${pend ? 'var(--alc-ink)' : 'var(--ok-ink)'}">${pend}</b><span>releases pendentes</span></div>
+    </div>`;
+    $('cntPend').textContent = pend;
+    $('cntPend').classList.toggle('hidden', !pend);
+    $('cntPend').title = `${pend} ${pend === 1 ? 'release pendente' : 'releases pendentes'} em dias anteriores`;
+    $$('[data-aba]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.aba === aba)));
+    if (aba === 'lanc') renderLanc(op, rels);
+    else if (aba === 'cons') renderCons(op, rels);
+    else renderEnv(op);
+}
+
+function tagsRel(op, r) {
+    const itens = op.indicadores.map(i => ({ i, v: Number(r.valores[i.id]) || 0 })).filter(x => x.v);
+    itens.sort((a, b) => ehResultado(b.i.secao) - ehResultado(a.i.secao));
+    const max = 6, mostra = itens.slice(0, max);
+    let html = mostra.map(x => `<span class="tag ${ehResultado(x.i.secao) ? 'res' : ''}"><b>${fmtNum(x.v)}</b>${esc(x.i.nome)}</span>`).join('');
+    if (itens.length > max) html += `<span class="tag">+${itens.length - max}</span>`;
+    return html || '<span class="tag">Sem valores informados</span>';
+}
+
+function renderLanc(op, rels) {
+    const bases = basesDe(rels, op);
+    const nB = opBases(op).length;
+    const datas = [...new Set(rels.map(r => r.data))].sort().reverse();
+    if (fBase && !bases.includes(fBase)) fBase = '';
+    if (fData && !datas.includes(fData)) fData = '';
+    const filtrados = rels.filter(r => (!fBase || r.base === fBase) && (!fData || r.data === fData));
+    const filtros = `<div class="filtros-linha">
+        <select class="select" id="fBase" aria-label="Filtrar por base"><option value="">Todas as bases</option>${bases.map(b => `<option ${b === fBase ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>
+        <select class="select" id="fData" aria-label="Filtrar por data"><option value="">Todas as datas</option>${datas.map(d => `<option value="${d}" ${d === fData ? 'selected' : ''}>${fmtBR(criarDataLocal(d))}</option>`).join('')}</select>
+    </div>`;
+    if (!rels.length) {
+        $('opConteudo').innerHTML = vazio('i-msg', 'Nenhum release lançado ainda', 'Quando as equipes enviarem no grupo, toque em “Lançar release” e cole a mensagem.', `<button type="button" class="btn btn-pri" data-novo-rel>${icone('i-plus')}Lançar release</button>`);
+        return;
+    }
+    const grupos = new Map();
+    filtrados.slice().sort((a, b) => b.data.localeCompare(a.data) || bases.indexOf(a.base) - bases.indexOf(b.base)).forEach(r => {
+        if (!grupos.has(r.data)) grupos.set(r.data, []);
+        grupos.get(r.data).push(r);
+    });
+    const html = [...grupos].map(([d, lista]) => `<div class="dia-head"><h3>${fmtDiaLongo(d)}</h3><span>${lista.length} de ${nB} bases</span></div>
+        <div class="dia-itens">${lista.map(r => `<button type="button" class="card" data-rel="${esc(r.id)}">
+            <div class="card-top"><h4>${esc(r.base)}</h4><span class="badge">${fmtCurto(criarDataLocal(r.data))}</span></div>
+            <div class="tags">${tagsRel(op, r)}</div>
+            <div class="card-foot"><span>RO: <b>${esc(r.ro || '—')}</b></span>${r.obs ? `<span title="${esc(r.obs)}">Obs. ✎</span>` : ''}</div>
+        </button>`).join('')}</div>`).join('');
+    $('opConteudo').innerHTML = filtros + (html || vazio('i-search', 'Nada com esses filtros', 'Escolha outra base ou data.'));
+}
+
+/* ----- Consolidado ----- */
+function periodoCons(op) {
+    if (cons.per === 'tudo') return [op.inicio, op.fim];
+    if (cons.per === 'ontem') { const d = somarDias(hojeISO, -1); return [d, d]; }
+    if (cons.per === 'hoje') return [hojeISO, hojeISO];
+    return [cons.de || op.inicio, cons.ate || op.fim];
+}
+function consolidar(op, rels) {
+    const [de, ate] = periodoCons(op);
+    const lista = rels.filter(r => r.data >= de && r.data <= ate && (!cons.base || r.base === cons.base));
+    const tot = {};
+    op.indicadores.forEach(i => { tot[i.id] = lista.reduce((s, r) => s + (Number(r.valores[i.id]) || 0), 0); });
+    const porBase = {};
+    lista.forEach(r => {
+        const b = porBase[r.base] || (porBase[r.base] = { n: 0, v: {} });
+        b.n++;
+        op.indicadores.forEach(i => { b.v[i.id] = (b.v[i.id] || 0) + (Number(r.valores[i.id]) || 0); });
+    });
+    const ros = lista.flatMap(r => {
+        const achados = extrairROs(r.ro);
+        if (achados.length) return achados;
+        return String(r.ro || '').split(/[,;\n]+/).map(s => s.trim()).filter(s => s && !/^x+\s*\//i.test(s) && !/^(-|—|0+|n[aã]o.*|sem.*|nenhum.*)$/i.test(s));
+    });
+    return { de, ate, lista, tot, porBase, ros: [...new Set(ros)], bases: new Set(lista.map(r => r.base)).size };
+}
+function secoesDe(op) {
+    const m = new Map();
+    op.indicadores.forEach(i => { const s = i.secao || 'Indicadores'; if (!m.has(s)) m.set(s, []); m.get(s).push(i); });
+    return m;
+}
+
+function renderCons(op, rels) {
+    const c = consolidar(op, rels);
+    const bases = basesDe(rels, op);
+    const chip = (v, t) => `<button type="button" class="chip" data-per="${v}" aria-pressed="${cons.per === v}">${t}</button>`;
+    const ctrl = `<div class="cons-ctrl">
+        <div class="chips" style="margin:0;padding:0">${chip('tudo', 'Toda a operação')}${chip('ontem', 'Ontem')}${chip('hoje', 'Hoje')}${chip('pers', 'Personalizado')}</div>
+        ${cons.per === 'pers' ? `<div class="grid2"><div><label class="lbl" for="consDe">De</label><input type="date" id="consDe" class="input" value="${c.de}" min="${op.inicio}" max="${op.fim}"></div><div><label class="lbl" for="consAte">Até</label><input type="date" id="consAte" class="input" value="${c.ate}" min="${op.inicio}" max="${op.fim}"></div></div>` : ''}
+        <div class="grid2" style="grid-template-columns:1fr"><select class="select" id="consBase" aria-label="Filtrar por base" style="height:42px;font-size:14px"><option value="">Todas as bases</option>${bases.map(b => `<option ${b === cons.base ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></div>
+        <div class="cons-acoes">
+            <button type="button" class="btn btn-pri" id="btnRelatorio">${icone('i-msg')}Relatório (texto)</button>
+            <button type="button" class="btn" id="btnCsvCons">${icone('i-down')}Planilha consolidada</button>
+            <button type="button" class="btn" id="btnCsvLanc">${icone('i-down')}Todos os lançamentos</button>
+        </div>
+        <p class="dica" style="margin:0">${fmtBR(criarDataLocal(c.de))} a ${fmtBR(criarDataLocal(c.ate))} · <b>${c.lista.length}</b> releases de <b>${c.bases}</b> ${c.bases === 1 ? 'base' : 'bases'}${c.ate >= hojeISO && op.fim >= hojeISO ? ' · <b style="color:var(--alc-ink)">dados parciais</b>' : ''}</p>
+    </div>`;
+
+    if (!c.lista.length) { $('opConteudo').innerHTML = ctrl + vazio('i-soma', 'Sem releases nesse período', 'Mude o período ou a base para ver os totais.'); return; }
+
+    const secs = [...secoesDe(op)].map(([s, inds]) => `<div class="secao"><div class="secao-tit">${esc(s)}</div><div class="totais">${inds.map(i => {
+        const v = c.tot[i.id];
+        return `<div class="tot ${!v ? 'zero' : ehResultado(s) ? 'destaque' : ''}"><b>${fmtNum(v)}</b><span>${esc(i.nome)}</span></div>`;
+    }).join('')}</div></div>`).join('');
+
+    const linhasBase = bases.filter(b => c.porBase[b]);
+    const tabela = `<div class="secao"><div class="secao-tit">Por Base Operacional</div><div class="tabela-box"><table>
+        <thead><tr><th>Base</th><th>Releases</th>${op.indicadores.map(i => `<th>${esc(i.nome)}</th>`).join('')}</tr></thead>
+        <tbody>${linhasBase.map(b => `<tr><td>${esc(b)}</td><td>${c.porBase[b].n}</td>${op.indicadores.map(i => { const v = c.porBase[b].v[i.id] || 0; return `<td class="${v ? '' : 'z'}">${fmtNum(v)}</td>`; }).join('')}</tr>`).join('')}</tbody>
+        <tfoot><tr><td>Total</td><td>${c.lista.length}</td>${op.indicadores.map(i => `<td>${fmtNum(c.tot[i.id])}</td>`).join('')}</tr></tfoot>
+    </table></div></div>`;
+    const ros = `<div class="secao"><div class="secao-tit">Registros de Ocorrência (${c.ros.length})</div><div class="ros">${c.ros.length ? c.ros.map(esc).join(' · ') : 'Nenhum RO informado no período.'}</div></div>`;
+    $('opConteudo').innerHTML = ctrl + secs + tabela + ros;
+}
+
+function textoRelatorio(op) {
+    const c = consolidar(op, relsDe(op.id));
+    const parcial = c.ate >= hojeISO && op.fim >= hojeISO;
+    const linhas = [cabecalhoOp(op), '', `📊 *RELATÓRIO CONSOLIDADO${parcial ? ' (DADOS PARCIAIS)' : ''}*`, '',
+        `🗓️ Período: ${fmtBR(criarDataLocal(c.de))} a ${fmtBR(criarDataLocal(c.ate))}`,
+        cons.base ? `🏢 Base: ${cons.base}` : `🏢 Bases com release: ${c.bases} de ${opBases(op).length}`,
+        `📨 Releases computados: ${c.lista.length}`];
+    for (const [s, inds] of secoesDe(op)) {
+        linhas.push('', `${emojiSecao(s)} *${s.toUpperCase()}*`, '');
+        inds.forEach(i => linhas.push(`* ${i.nome}: ${fmtNum(c.tot[i.id])}`));
+    }
+    linhas.push('', '📋 *REGISTROS DE OCORRÊNCIA*', '', c.ros.length ? `* ${c.ros.join(', ')}` : '* Nenhum RO informado');
+    linhas.push('', `_Gerado em ${fmtBR(new Date())} às ${horaAgora()}_`);
+    return linhas.join('\n');
+}
+
+/* ----- Painel de envios (verde = enviou, vermelho = não enviou) ----- */
+let envDia = '';
+function renderEnv(op) {
+    const dias = diasEnvio(op);
+    if (!dias.length) { $('opConteudo').innerHTML = vazio('i-cal', 'A operação ainda não começou', `O painel de envios começa em ${fmtBR(op._ini)}.`); return; }
+    if (!dias.includes(envDia)) envDia = dias.includes(hojeISO) ? hojeISO : dias[dias.length - 1];
+    const k = dias.indexOf(envDia);
+    const env = enviosDoDia(op, envDia);
+    const ok = env.filter(e => e.rel).length, n = env.length;
+    const ehHoje = envDia === hojeISO;
+    const fora = relsDe(op.id).filter(r => r.data === envDia && !opBases(op).includes(r.base));
+
+    const nav = `<div class="env-nav">
+        <button type="button" class="voltar" data-env-mover="-1" aria-label="Dia anterior" ${k <= 0 ? 'disabled' : ''}>${icone('i-chev')}</button>
+        <select class="select" id="envDia" aria-label="Dia">${dias.slice().reverse().map(d => `<option value="${d}" ${d === envDia ? 'selected' : ''}>${fmtDiaLongo(d)}${d === hojeISO ? ' (hoje)' : ''}</option>`).join('')}</select>
+        <button type="button" class="voltar prox" data-env-mover="1" aria-label="Próximo dia" ${k >= dias.length - 1 ? 'disabled' : ''}>${icone('i-chev')}</button>
+    </div>`;
+    const resumo = `<div class="env-resumo ${ok === n ? 'completo' : ''}">
+        <div><b class="num">${ok}<small>/${n}</small></b><span>${ok === n ? 'Todas as bases enviaram o release' : `${ok === 1 ? 'base enviou' : 'bases enviaram'} · <strong>${n - ok}</strong> sem release${ehHoje ? ' (dia em andamento)' : ''}`}</span></div>
+        <div class="barra" style="--c:${ok === n ? '#10B981' : '#DC2626'}"><span style="width:${n ? Math.round(ok / n * 100) : 0}%"></span></div>
+    </div>`;
+    const grade = `<div class="env-grade">${env.map(e => e.rel
+        ? `<button type="button" class="env enviou" data-rel="${esc(e.rel.id)}"><span class="env-ic">${icone('i-check')}</span><span class="env-txt"><b>${esc(e.base)}</b><small>Enviado${e.rel.ro ? ` · RO ${esc(e.rel.ro)}` : ''}</small></span></button>`
+        : `<button type="button" class="env falta" data-falta-base="${esc(e.base)}" data-falta-data="${envDia}"><span class="env-ic">${icone('i-x')}</span><span class="env-txt"><b>${esc(e.base)}</b><small>Não enviado · tocar para lançar</small></span></button>`).join('')}</div>
+        ${fora.length ? `<p class="dica">Também há release de base fora desta operação: ${fora.map(r => esc(r.base)).join(', ')}.</p>` : ''}`;
+    const historico = `<div class="secao"><div class="secao-tit">Todos os dias</div><div class="hist">${dias.slice().reverse().map(d => {
+        const e = enviosDoDia(op, d), q = e.filter(x => x.rel).length;
+        return `<button type="button" class="hist-dia ${d === envDia ? 'atual' : ''}" data-env-dia="${d}">
+            <span class="hist-data">${fmtCurto(criarDataLocal(d))}<small>${SEMANA[criarDataLocal(d).getDay()]}</small></span>
+            <span class="hist-pontos">${e.map(x => `<i class="${x.rel ? 'v' : 'r'}" title="${esc(x.base)}: ${x.rel ? 'enviado' : 'não enviado'}"></i>`).join('')}</span>
+            <span class="hist-q ${q === e.length ? 'ok' : ''}">${q}/${e.length}</span>
+        </button>`;
+    }).join('')}</div></div>`;
+    $('opConteudo').innerHTML = nav + resumo + grade + historico;
+}
+
+/* ========= Roteamento ========= */
+function render() {
+    const m = location.hash.match(/^#op-(.+)$/);
+    opId = m ? decodeURIComponent(m[1]) : null;
+    const op = opAtual();
+    if (opId && !op && carregado) { opId = null; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } }
+    const detalhe = !!opAtual();
+    $('viewLista').hidden = detalhe;
+    $('viewOp').hidden = !detalhe;
+    const rot = detalhe ? 'Lançar release' : 'Nova operação';
+    $('fabTxt').textContent = rot;
+    $('fab').setAttribute('aria-label', rot);
+    $('btnAcaoTop').lastElementChild.textContent = rot;
+    if (detalhe) renderOp(); else renderLista();
+}
+function abrirOp(id) { aba = 'env'; envDia = ''; fBase = ''; fData = ''; cons = { per: 'tudo', de: '', ate: '', base: '' }; location.hash = 'op-' + encodeURIComponent(id); window.scrollTo({ top: 0 }); }
+function voltarLista() { if (history.length > 1 && location.hash) history.back(); else { location.hash = ''; } }
+window.addEventListener('hashchange', () => { render(); window.scrollTo({ top: 0 }); });
+
+/* ========= Eventos: lista ========= */
+$('filtros').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; filtroStatus = b.dataset.f; renderLista(); });
+let tBusca = null;
+$('busca').addEventListener('input', e => { clearTimeout(tBusca); tBusca = setTimeout(() => { termo = e.target.value; renderLista(); }, 120); });
+$('busca').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+
+document.addEventListener('click', e => {
+    if (e.target.closest('[data-sync]')) { carregarDados(); return; }
+    if (e.target.closest('[data-nova-op]')) { abrirFormOp(); return; }
+    if (e.target.closest('[data-novo-rel]')) { abrirFormRel(); return; }
+    if (e.target.closest('[data-voltar]')) { voltarLista(); return; }
+    const b = e.target.closest('[data-acao]');
+    if (b) {
+        const op = db.operacoes.find(o => o.id === b.dataset.id);
+        if (!op) return;
+        if (b.dataset.acao === 'abrir') abrirOp(op.id);
+        else if (b.dataset.acao === 'editar') abrirFormOp(op);
+        else if (b.dataset.acao === 'excluir') excluirOp(op);
+        else if (b.dataset.acao === 'modelo') abrirTexto('Modelo do release', 'Envie no grupo para as equipes usarem', modeloRelease(op));
+    }
+});
+
+/* ========= Eventos: detalhe ========= */
+$$('[data-aba]').forEach(b => b.addEventListener('click', () => { aba = b.dataset.aba; renderOp(); }));
+$('opConteudo').addEventListener('click', e => {
+    const card = e.target.closest('[data-rel]');
+    if (card) { const r = db.releases.find(x => x.id === card.dataset.rel); if (r) abrirFormRel(r); return; }
+    const falta = e.target.closest('[data-falta-base]');
+    if (falta) { abrirFormRel(null, { base: falta.dataset.faltaBase, data: falta.dataset.faltaData }); return; }
+    const mv = e.target.closest('[data-env-mover]');
+    if (mv) { const dias = diasEnvio(opAtual()); const n = dias[dias.indexOf(envDia) + +mv.dataset.envMover]; if (n) { envDia = n; renderOp(); } return; }
+    const hd = e.target.closest('[data-env-dia]');
+    if (hd) { envDia = hd.dataset.envDia; renderOp(); $('envDia')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    const per = e.target.closest('[data-per]');
+    if (per) { cons.per = per.dataset.per; renderOp(); return; }
+    const op = opAtual();
+    if (e.target.closest('#btnRelatorio')) abrirTexto('Relatório consolidado', 'Pronto para colar no WhatsApp ou no relatório', textoRelatorio(op));
+    else if (e.target.closest('#btnCsvCons')) exportarConsolidado(op);
+    else if (e.target.closest('#btnCsvLanc')) exportarLancamentos(op);
+});
+$('opConteudo').addEventListener('change', e => {
+    const id = e.target.id;
+    if (id === 'fBase') { fBase = e.target.value; renderOp(); }
+    else if (id === 'fData') { fData = e.target.value; renderOp(); }
+    else if (id === 'consBase') { cons.base = e.target.value; renderOp(); }
+    else if (id === 'consDe') { cons.de = e.target.value; renderOp(); }
+    else if (id === 'consAte') { cons.ate = e.target.value; renderOp(); }
+    else if (id === 'envDia') { envDia = e.target.value; renderOp(); }
+});
+
+function acaoPrincipal() { if (opAtual()) abrirFormRel(); else abrirFormOp(); }
+$('fab').addEventListener('click', acaoPrincipal);
+$('btnAcaoTop').addEventListener('click', acaoPrincipal);
+$('btnSync').addEventListener('click', () => carregarDados());
+$('btnTopo').addEventListener('click', () => { if (opAtual()) voltarLista(); else window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+/* ========= Janelas, confirmação e avisos ========= */
+let focoAnterior = null;
+function abrir(id) {
+    focoAnterior = document.activeElement;
+    $(id).classList.remove('hidden');
+    document.body.classList.add('travado');
+    const corpo = $(id).querySelector('.sheet-body');
+    if (corpo) corpo.scrollTop = 0;
+}
+function fechar(id) {
+    $(id).classList.add('hidden');
+    if (!document.querySelector('.overlay:not(.hidden)')) {
+        document.body.classList.remove('travado');
+        if (focoAnterior && document.contains(focoAnterior)) focoAnterior.focus({ preventScroll: true });
+    }
+}
+let resolverConfirma = null;
+$$('[data-fechar]').forEach(b => b.addEventListener('click', () => fechar(b.dataset.fechar)));
+$$('.overlay').forEach(o => o.addEventListener('mousedown', e => {
+    if (e.target !== o) return;
+    if (o.id === 'modalConfirma') resolverConfirma?.(false); else fechar(o.id);
+}));
+document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('modalConfirma').classList.contains('hidden')) { resolverConfirma?.(false); return; }
+    const aberto = [...document.querySelectorAll('.overlay:not(.hidden)')].pop();
+    if (aberto) fechar(aberto.id);
+});
+function confirmar({ titulo, texto, ok = 'Confirmar', perigo = false }) {
+    return new Promise(resolve => {
+        $('confTitulo').textContent = titulo;
+        $('confTexto').textContent = texto;
+        const sim = $('confSim');
+        sim.textContent = ok;
+        sim.className = `btn ${perigo ? 'btn-dan-cheio' : 'btn-pri'}`;
+        const fim = v => { resolverConfirma = null; fechar('modalConfirma'); resolve(v); };
+        resolverConfirma = fim;
+        sim.onclick = () => fim(true);
+        $('confNao').onclick = () => fim(false);
+        abrir('modalConfirma');
+        setTimeout(() => $('confNao').focus(), 50);
+    });
+}
+let toastTimer = null;
+function toast(msg, { acao, fn, ms = 4200 } = {}) {
+    $('toastTxt').textContent = msg;
+    const t = $('toast'), b = $('toastAcao');
+    b.classList.toggle('hidden', !acao);
+    if (acao) { b.textContent = acao; b.onclick = () => { t.classList.add('hidden'); fn(); }; }
+    t.classList.add('hidden'); void t.offsetWidth; t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), ms);
+}
+async function copiar(texto, msg = 'Copiado.') {
+    try { await navigator.clipboard.writeText(texto); toast(msg); }
+    catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { }
+        ta.remove();
+        toast(ok ? msg : 'Não foi possível copiar: selecione o texto e copie manualmente.');
+    }
+}
+
+/* ========= Modelo de release e textos ========= */
+function cabecalhoOp(op) {
+    const nome = String(op.nome || '').replace(/^opera[çc][ãa]o\s+/i, '').trim().toUpperCase();
+    let ed = String(op.edicao || '').trim();
+    if (ed) { if (/^\d+$/.test(ed)) ed += 'ª'; if (!/ed/i.test(ed)) ed += ' ED.'; ed = ' - ' + ed.toUpperCase(); }
+    return `🚨 OP. ${nome}${ed} 🚨`;
+}
+function modeloRelease(op) {
+    const ano = op.inicio ? op.inicio.slice(0, 4) : hoje.getFullYear();
+    const mes = op.inicio ? op.inicio.slice(5, 7) : pad(hoje.getMonth() + 1);
+    const linhas = [cabecalhoOp(op), '', 'BOPRv: XXXXX', '', `QTR: 00h00 às 23h59 de XX/${mes}/${ano}`];
+    for (const [s, inds] of secoesDe(op)) {
+        linhas.push('', `${emojiSecao(s)} ${s.toUpperCase()}`, '');
+        inds.forEach(i => linhas.push(`* ${i.nome}: 00`));
+    }
+    linhas.push('', '📋 REGISTROS DE OCORRÊNCIA', '', `* Registros de Ocorrência (nº RO): XX/${ano}`);
+    return linhas.join('\n');
+}
+function abrirTexto(titulo, sub, texto) {
+    $('txtTit').textContent = titulo; $('txtSub').textContent = sub; $('txtConteudo').value = texto;
+    abrir('modalTexto');
+}
+$('btnCopiarTxt').addEventListener('click', () => copiar($('txtConteudo').value, 'Texto copiado.'));
+
+/* ========= Exportação (CSV para Excel) ========= */
+const csvCel = v => { const s = String(v ?? ''); return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+const csvNum = v => String(Number(v) || 0).replace('.', ',');
+function baixar(nome, linhas) {
+    const conteudo = '\ufeff' + linhas.map(l => l.map(csvCel).join(';')).join('\r\n');
+    const blob = new Blob([conteudo], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast('Planilha gerada (abre no Excel).');
+}
+const nomeArq = (op, sufixo) => `${semAcento(op.nome).replace(/[^a-z0-9]+/g, '_')}${op.edicao ? '_' + String(op.edicao).replace(/\D/g, '') + 'ed' : ''}_${sufixo}.csv`;
+function exportarConsolidado(op) {
+    const c = consolidar(op, relsDe(op.id));
+    const bases = basesDe(relsDe(op.id), op).filter(b => c.porBase[b]);
+    const linhas = [[tituloOp(op)], [`Período: ${fmtBR(criarDataLocal(c.de))} a ${fmtBR(criarDataLocal(c.ate))}`], [],
+        ['Base', 'Releases', ...op.indicadores.map(i => i.nome)]];
+    bases.forEach(b => linhas.push([b, c.porBase[b].n, ...op.indicadores.map(i => csvNum(c.porBase[b].v[i.id]))]));
+    linhas.push(['TOTAL', c.lista.length, ...op.indicadores.map(i => csvNum(c.tot[i.id]))]);
+    linhas.push([], ['Registros de Ocorrência', c.ros.join(', ')]);
+    baixar(nomeArq(op, 'consolidado'), linhas);
+}
+function exportarLancamentos(op) {
+    const rels = relsDe(op.id).slice().sort((a, b) => a.data.localeCompare(b.data) || a.base.localeCompare(b.base));
+    const linhas = [['Data', 'BOPRv (Base)', 'Nº RO', ...op.indicadores.map(i => i.nome), 'Observações']];
+    rels.forEach(r => linhas.push([fmtBR(criarDataLocal(r.data)), r.base, r.ro, ...op.indicadores.map(i => csvNum(r.valores[i.id])), r.obs]));
+    baixar(nomeArq(op, 'lancamentos'), linhas);
+}
+
+/* ========= Formulário de operação ========= */
+let edInd = [];
+let opEditando = null;
+let edBases = new Set();
+
+function renderEdBases() {
+    const todas = [...db.bases, ...[...edBases].filter(b => !db.bases.includes(b))];
+    $('opBasesSel').innerHTML = todas.map(b => `<button type="button" class="bsel" data-bsel="${esc(b)}" aria-pressed="${edBases.has(b)}">${icone('i-check')}${esc(b)}</button>`).join('');
+    const n = todas.filter(b => edBases.has(b)).length;
+    $('opBasesInfo').textContent = n === db.bases.length && todas.length === db.bases.length ? 'todas' : `${n} de ${todas.length}`;
+    $('btnTodasBases').textContent = n === todas.length ? 'Desmarcar todas' : 'Marcar todas';
+}
+$('opBasesSel').addEventListener('click', e => {
+    const b = e.target.closest('[data-bsel]'); if (!b) return;
+    const nome = b.dataset.bsel;
+    if (edBases.has(nome)) edBases.delete(nome); else edBases.add(nome);
+    renderEdBases();
+});
+$('btnTodasBases').addEventListener('click', () => {
+    const todas = [...db.bases, ...[...edBases].filter(b => !db.bases.includes(b))];
+    edBases = todas.every(b => edBases.has(b)) ? new Set() : new Set(db.bases);
+    renderEdBases();
+});
+const novoInd = (nome = '', secao = 'Resultados', dec = false) => ({ id: novoId('i'), nome, secao, dec });
+
+function renderEdInd() {
+    const secs = [...new Set([...SECOES_PADRAO, ...edInd.map(i => i.secao).filter(Boolean)])];
+    $('dlSecoes').innerHTML = secs.map(s => `<option value="${esc(s)}">`).join('');
+    if (!edInd.length) { $('indEdLista').innerHTML = `<p class="dica" style="margin:0;text-align:center;padding:10px">Nenhum indicador. Escolha um modelo acima ou adicione um a um.</p>`; return; }
+    $('indEdLista').innerHTML = edInd.map((i, k) => `<div class="ie" data-k="${k}">
+        <div style="display:flex;gap:8px;align-items:center"><span class="ie-num">${pad(k + 1)}</span><input class="input ie-nome" data-campo="nome" value="${esc(i.nome)}" placeholder="Nome do indicador (como aparece no release)" aria-label="Nome do indicador ${k + 1}"><span class="ie-btns"><button type="button" class="del" data-remover aria-label="Remover">${icone('i-x')}</button></span></div>
+        <div class="ie-linha">
+            <input class="input" data-campo="secao" list="dlSecoes" value="${esc(i.secao)}" placeholder="Seção" aria-label="Seção do indicador ${k + 1}">
+            <select class="select" data-campo="dec" aria-label="Tipo do indicador ${k + 1}"><option value="0" ${!i.dec ? 'selected' : ''}>Inteiro</option><option value="1" ${i.dec ? 'selected' : ''}>Decimal</option></select>
+            <span class="ie-btns">
+                <button type="button" data-mover="-1" aria-label="Subir" ${k === 0 ? 'disabled' : ''}>${icone('i-up')}</button>
+                <button type="button" data-mover="1" aria-label="Descer" ${k === edInd.length - 1 ? 'disabled' : ''}>${icone('i-chev')}</button>
+            </span>
+        </div>
+    </div>`).join('');
+}
+$('indEdLista').addEventListener('input', e => {
+    const box = e.target.closest('[data-k]'); if (!box) return;
+    const i = edInd[+box.dataset.k], c = e.target.dataset.campo;
+    if (c === 'nome') i.nome = e.target.value;
+    else if (c === 'secao') i.secao = e.target.value;
+    else if (c === 'dec') i.dec = e.target.value === '1';
+});
+$('indEdLista').addEventListener('click', e => {
+    const box = e.target.closest('[data-k]'); if (!box) return;
+    const k = +box.dataset.k;
+    const mv = e.target.closest('[data-mover]');
+    if (mv) { const n = k + +mv.dataset.mover; if (n < 0 || n >= edInd.length) return; [edInd[k], edInd[n]] = [edInd[n], edInd[k]]; renderEdInd(); $$('#indEdLista [data-k]')[n]?.querySelector(`[data-mover="${mv.dataset.mover}"]`)?.focus(); return; }
+    if (e.target.closest('[data-remover]')) { edInd.splice(k, 1); renderEdInd(); }
+});
+$('btnAddInd').addEventListener('click', () => {
+    const ult = edInd[edInd.length - 1];
+    edInd.push(novoInd('', ult ? ult.secao : 'Resultados'));
+    renderEdInd();
+    const campos = $$('#indEdLista .ie-nome'); campos[campos.length - 1]?.focus();
+});
+async function substituirInds(novos, origem) {
+    if (edInd.some(i => i.nome.trim()) && !(await confirmar({ titulo: 'Substituir indicadores', texto: `Trocar a lista atual pelos indicadores de ${origem}?`, ok: 'Substituir' }))) return;
+    // Mantém o id de indicadores com o mesmo nome (preserva dados já lançados ao editar)
+    edInd = novos.map(n => { const ant = edInd.find(i => semAcento(i.nome) === semAcento(n.nome)); return { ...n, id: ant ? ant.id : novoId('i') }; });
+    renderEdInd();
+}
+/* ----- Modelos de indicadores ----- */
+const modelosOrdenados = () => db.modelos.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+function preencherUsarModelo() {
+    const outras = db.operacoes.filter(o => o !== opEditando && o.indicadores.length).sort((a, b) => b._ini - a._ini);
+    const mods = modelosOrdenados();
+    $('usarModelo').innerHTML = `<option value="">Usar um modelo…</option>
+        <optgroup label="Modelos">
+            ${mods.some(m => semAcento(m.nome) === 'forca total') ? '' : '<option value="ft">Força Total (padrão)</option>'}
+            ${mods.map(m => `<option value="m:${esc(m.id)}">${esc(m.nome)} · ${m.indicadores.length} ind.</option>`).join('')}
+        </optgroup>
+        ${outras.length ? `<optgroup label="Copiar de operação">${outras.map(o => `<option value="o:${esc(o.id)}">${esc(tituloOp(o))}</option>`).join('')}</optgroup>` : ''}`;
+}
+$('usarModelo').addEventListener('change', async e => {
+    const v = e.target.value;
+    e.target.value = '';
+    if (v === 'ft') return substituirInds(MODELO_FT.map(([s, n, d]) => novoInd(n, s, !!d)), 'Força Total');
+    if (v.startsWith('m:')) { const m = db.modelos.find(x => x.id === v.slice(2)); if (m) await substituirInds(m.indicadores.map(i => ({ ...i })), `“${m.nome}”`); return; }
+    if (v.startsWith('o:')) { const op = db.operacoes.find(o => o.id === v.slice(2)); if (op) await substituirInds(op.indicadores.map(i => ({ ...i })), `“${tituloOp(op)}”`); }
+});
+
+function renderListaModelos() {
+    const mods = modelosOrdenados();
+    $('listaModelos').innerHTML = mods.length
+        ? mods.map(m => `<div class="mod"><div><b>${esc(m.nome)}</b><small>${m.indicadores.length} ${m.indicadores.length === 1 ? 'indicador' : 'indicadores'} ·${[...new Set(m.indicadores.map(i => i.secao))].map(esc).join(', ')}</small></div><button type="button" data-del-modelo="${esc(m.id)}" aria-label="Excluir modelo ${esc(m.nome)}" title="Excluir modelo">${icone('i-lixo')}</button></div>`).join('')
+        : '<p class="dica" style="margin:0">Nenhum modelo salvo. O modelo Força Total (padrão) é fixo e está sempre disponível.</p>';
+}
+$('btnSalvarModelo').addEventListener('click', () => {
+    const validos = edInd.filter(i => i.nome.trim());
+    if (!validos.length) return erroEm('opErro', 'Cadastre os indicadores antes de salvar como modelo.');
+    abrirModelos(true);
+    $('modeloSub').textContent = `${validos.length} indicadores da lista atual`;
+    $('modeloNome').value = $('opNome').value.trim().replace(/^opera[çc][ãa]o\s+/i, '');
+    setTimeout(() => $('modeloNome').focus(), 80);
+});
+// salvar = true: salvar a lista atual; false: só ver e excluir modelos
+function abrirModelos(salvar) {
+    erroEm('modeloErro', '');
+    $('modeloTit').textContent = salvar ? 'Salvar como modelo' : 'Modelos de indicadores';
+    $('modeloSub').textContent = salvar ? '' : 'Toque na lixeira para excluir um modelo';
+    $('modeloCampoNome').classList.toggle('hidden', !salvar);
+    $('btnConfirmaModelo').classList.toggle('hidden', !salvar);
+    $('formModelo').querySelector('.sheet-foot [data-fechar]').textContent = salvar ? 'Cancelar' : 'Fechar';
+    renderListaModelos();
+    abrir('modalModelo');
+}
+$('btnGerenciarModelos').addEventListener('click', () => abrirModelos(false));
+$('formModelo').addEventListener('submit', async e => {
+    e.preventDefault();
+    if ($('modeloCampoNome').classList.contains('hidden')) return;
+    const nome = $('modeloNome').value.trim();
+    if (!nome) return erroEm('modeloErro', 'Dê um nome ao modelo.', $('modeloNome'));
+    const indicadores = edInd.filter(i => i.nome.trim()).map(i => ({ nome: i.nome.trim(), secao: (i.secao || '').trim() || 'Indicadores', dec: !!i.dec }));
+    const existente = db.modelos.find(m => semAcento(m.nome) === semAcento(nome));
+    if (existente && !(await confirmar({ titulo: 'Atualizar modelo', texto: `Já existe o modelo “${existente.nome}”. Substituir os indicadores dele pelos da lista atual?`, ok: 'Substituir' }))) return;
+    const modelos = db.modelos.filter(m => m !== existente).concat({ id: existente?.id || novoId('m_'), nome, indicadores, atualizado: hojeISO });
+    const btn = $('btnConfirmaModelo'); btn.disabled = true;
+    try { await gravar({ acao: 'salvarModelos', modelos }); fechar('modalModelo'); preencherUsarModelo(); toast(`Modelo “${nome}” salvo.`); }
+    catch (err) { erroEm('modeloErro', `Não foi possível salvar: ${err.message}`); }
+    finally { btn.disabled = false; }
+});
+$('listaModelos').addEventListener('click', async e => {
+    const b = e.target.closest('[data-del-modelo]'); if (!b) return;
+    const m = db.modelos.find(x => x.id === b.dataset.delModelo); if (!m) return;
+    if (!(await confirmar({ titulo: 'Excluir modelo', texto: `Excluir o modelo “${m.nome}”? As operações que já usaram esses indicadores não são afetadas.`, ok: 'Excluir', perigo: true }))) return;
+    try { await gravar({ acao: 'salvarModelos', modelos: db.modelos.filter(x => x !== m) }); renderListaModelos(); preencherUsarModelo(); toast('Modelo excluído.'); }
+    catch (err) { erroEm('modeloErro', `Não foi possível excluir: ${err.message}`); }
+});
+
+function atualizarDicaDatas() {
+    const i = $('opInicio').value, f = $('opFim').value, d = $('opDicaDatas');
+    $('opFim').classList.remove('invalido');
+    if (!i || !f) { d.textContent = ''; return true; }
+    const n = diasEntre(criarDataLocal(i), criarDataLocal(f)) + 1;
+    if (n < 1) { d.innerHTML = '<span style="color:var(--sin-ink);font-weight:600">O término está antes do início.</span>'; $('opFim').classList.add('invalido'); return false; }
+    d.textContent = `Duração de ${n} ${n === 1 ? 'dia' : 'dias'}`;
+    return true;
+}
+['opInicio', 'opFim'].forEach(id => $(id).addEventListener('input', atualizarDicaDatas));
+$('opInicio').addEventListener('change', () => { if (!$('opFim').value) $('opFim').value = $('opInicio').value; atualizarDicaDatas(); });
+
+function erroEm(caixa, msg, campo) {
+    $(caixa).textContent = msg;
+    $(caixa).classList.toggle('hidden', !msg);
+    if (msg) $(caixa).scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (campo) { campo.focus(); campo.classList.add('invalido'); setTimeout(() => campo.classList.remove('invalido'), 2500); }
+}
+
+function abrirFormOp(op = null) {
+    opEditando = op;
+    $('formOp').reset();
+    erroEm('opErro', '');
+    $('opFormTit').textContent = op ? 'Editar operação' : 'Nova operação';
+    $('opFormSub').textContent = op ? tituloOp(op) : 'Dados gerais e indicadores do release';
+    $('btnSalvarOp').lastElementChild.textContent = op ? 'Salvar alterações' : 'Salvar operação';
+    $('opNome').value = op?.nome || '';
+    $('opEdicao').value = op?.edicao || '';
+    $('opInicio').value = op?.inicio || '';
+    $('opFim').value = op?.fim || '';
+    $('opMissao').value = op?.missao || '';
+    edInd = op ? op.indicadores.map(i => ({ ...i })) : [];
+    edBases = new Set(op && op.bases.length ? op.bases : db.bases);
+    renderEdBases();
+    preencherUsarModelo();
+    renderEdInd();
+    atualizarDicaDatas();
+    abrir('modalOp');
+    if (!op && matchMedia('(hover: hover)').matches) setTimeout(() => $('opNome').focus(), 80);
+}
+
+$('formOp').addEventListener('submit', async e => {
+    e.preventDefault();
+    const nome = $('opNome').value.trim(), inicio = $('opInicio').value, fim = $('opFim').value;
+    if (!nome) return erroEm('opErro', 'Informe o nome da operação.', $('opNome'));
+    if (!inicio) return erroEm('opErro', 'Informe a data de início.', $('opInicio'));
+    if (!fim) return erroEm('opErro', 'Informe a data de término.', $('opFim'));
+    if (!atualizarDicaDatas()) return erroEm('opErro', 'A data de término não pode ser anterior à de início.', $('opFim'));
+    const inds = edInd.map(i => ({ id: i.id, nome: i.nome.trim(), secao: (i.secao || '').trim() || 'Indicadores', dec: !!i.dec }));
+    const vazioK = inds.findIndex(i => !i.nome);
+    if (vazioK >= 0) return erroEm('opErro', `O indicador nº ${vazioK + 1} está sem nome. Preencha ou remova.`, $$('#indEdLista .ie-nome')[vazioK]);
+    if (!inds.length) return erroEm('opErro', 'Cadastre ao menos um indicador (ou use o modelo Força Total).');
+    const nomes = inds.map(i => semAcento(i.nome));
+    const dup = nomes.findIndex((n, k) => nomes.indexOf(n) !== k);
+    if (dup >= 0) return erroEm('opErro', `O indicador “${inds[dup].nome}” está repetido.`, $$('#indEdLista .ie-nome')[dup]);
+    if (opEditando) {
+        const removidos = opEditando.indicadores.filter(i => !inds.some(n => n.id === i.id));
+        const temDados = removidos.filter(i => relsDe(opEditando.id).some(r => Number(r.valores[i.id])));
+        if (temDados.length && !(await confirmar({ titulo: 'Remover indicadores com dados', texto: `${temDados.map(i => i.nome).join(', ')} já ${temDados.length === 1 ? 'tem valores lançados' : 'têm valores lançados'} e ${temDados.length === 1 ? 'deixará' : 'deixarão'} de aparecer nos totais. Continuar?`, ok: 'Continuar', perigo: true }))) return;
+    }
+    if (!edBases.size) return erroEm('opErro', 'Marque ao menos uma base participante.');
+    erroEm('opErro', '');
+    // Todas marcadas = lista vazia (acompanha mudanças futuras no cadastro de bases)
+    const todasMarcadas = db.bases.every(b => edBases.has(b)) && [...edBases].every(b => db.bases.includes(b));
+    const bases = todasMarcadas ? [] : [...db.bases.filter(b => edBases.has(b)), ...[...edBases].filter(b => !db.bases.includes(b))];
+    const operacao = { id: opEditando?.id || novoId('op_'), nome, edicao: $('opEdicao').value.trim(), inicio, fim, missao: $('opMissao').value.trim(), indicadores: inds, bases };
+    const btn = $('btnSalvarOp'); btn.disabled = true;
+    try {
+        await gravar({ acao: 'salvarOperacao', operacao });
+        fechar('modalOp');
+        toast(opEditando ? 'Operação atualizada.' : 'Operação cadastrada.', opEditando ? {} : { acao: 'Abrir', fn: () => abrirOp(operacao.id) });
+    } catch (err) { erroEm('opErro', `Não foi possível salvar: ${err.message}`); }
+    finally { btn.disabled = false; }
+});
+
+async function excluirOp(op) {
+    const n = relsDe(op.id).length;
+    const ok = await confirmar({ titulo: 'Excluir operação', texto: `Remover “${tituloOp(op)}”${n ? ` e os ${n} releases lançados` : ''}? Esta ação não pode ser desfeita.`, ok: 'Excluir', perigo: true });
+    if (!ok) return;
+    try { await gravar({ acao: 'excluirOperacao', id: op.id }); toast('Operação excluída.'); if (opId === op.id) voltarLista(); }
+    catch (e) { toast(`Falha ao excluir: ${e.message}`); }
+}
+
+/* ========= Formulário de release ========= */
+let relEditando = null;
+
+function parseValor(txt, dec) {
+    let s = String(txt ?? '').trim();
+    if (!s) return 0;
+    const m = s.match(/-?\d[\d.,]*/);
+    if (!m) return 0;
+    s = m[0];
+    if (dec) {
+        if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+        else s = s.replace(',', '.');
+        const n = parseFloat(s); return isNaN(n) ? 0 : Math.max(0, n);
+    }
+    const n = parseInt(s.replace(/[.,]/g, ''), 10);
+    return isNaN(n) ? 0 : Math.max(0, n);
+}
+const mostrarValor = (v, dec) => !v ? '' : dec ? String(v).replace('.', ',') : String(v);
+
+function montarCampos(op, valores = {}) {
+    $('relCampos').innerHTML = [...secoesDe(op)].map(([s, inds]) => `<div class="grupo-ind"><h3>${emojiSecao(s)} ${esc(s)}</h3>${inds.map(i => {
+        const v = mostrarValor(valores[i.id], i.dec);
+        return `<div class="ind ${v ? 'preenchido' : ''}" data-ind="${esc(i.id)}">
+            <label for="v_${esc(i.id)}">${esc(i.nome)}</label>
+            <div class="stepper"><button type="button" data-passo="-1" aria-label="Diminuir ${esc(i.nome)}" tabindex="-1">−</button><input id="v_${esc(i.id)}" data-dec="${i.dec ? 1 : 0}" inputmode="${i.dec ? 'decimal' : 'numeric'}" autocomplete="off" placeholder="0" value="${esc(v)}" enterkeyhint="next"><button type="button" data-passo="1" aria-label="Aumentar ${esc(i.nome)}" tabindex="-1">+</button></div>
+        </div>`;
+    }).join('')}</div>`).join('');
+}
+$('relCampos').addEventListener('click', e => {
+    const b = e.target.closest('[data-passo]'); if (!b) return;
+    const inp = b.parentElement.querySelector('input');
+    const dec = inp.dataset.dec === '1';
+    const v = Math.max(0, parseValor(inp.value, dec) + +b.dataset.passo);
+    inp.value = mostrarValor(Math.round(v * 1000) / 1000, dec);
+    inp.closest('.ind').classList.toggle('preenchido', !!v);
+});
+$('relCampos').addEventListener('input', e => { const ind = e.target.closest('.ind'); if (ind) { ind.classList.toggle('preenchido', !!e.target.value.trim()); ind.classList.remove('lido'); } });
+$('relCampos').addEventListener('focusin', e => { if (e.target.matches('input')) setTimeout(() => e.target.select(), 0); });
+$('relCampos').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !e.target.matches('input')) return;
+    e.preventDefault();
+    const todos = $$('#relCampos input'); const k = todos.indexOf(e.target);
+    if (todos[k + 1]) todos[k + 1].focus(); else $('relObs').focus();
+});
+
+function preencherBases(atual) {
+    const doOp = opBases(opAtual());
+    const lista = doOp.includes(atual) || !atual ? doOp : [...doOp, atual];
+    $('relBase').innerHTML = `<option value="">Selecione…</option>` + lista.map(b => `<option ${b === atual ? 'selected' : ''}>${esc(b)}</option>`).join('');
+}
+function dataPadrao(op) {
+    // Releases chegam depois do fim do turno: sugere ontem quando estiver dentro do período
+    const ontem = somarDias(hojeISO, -1);
+    if (ontem >= op.inicio && ontem <= op.fim) return ontem;
+    if (hojeISO >= op.inicio && hojeISO <= op.fim) return hojeISO;
+    return hojeISO > op.fim ? op.fim : op.inicio;
+}
+
+function abrirFormRel(rel = null, preset = {}) {
+    const op = opAtual();
+    if (!op) return;
+    relEditando = rel;
+    $('formRel').reset();
+    erroEm('relErro', '');
+    $('relLeitura').className = 'hidden';
+    $('btnLer').classList.add('hidden');
+    $('relFormTit').textContent = rel ? 'Editar release' : 'Lançar release';
+    $('relFormSub').textContent = tituloOp(op);
+    $('btnSalvarRel').lastElementChild.textContent = rel ? 'Salvar alterações' : 'Salvar release';
+    $('btnExcluirRel').classList.toggle('hidden', !rel);
+    $('boxColar').classList.toggle('hidden', !!rel);
+    preencherBases(rel?.base || preset.base || '');
+    $('relData').min = op.inicio; $('relData').max = op.fim;
+    $('relData').value = rel?.data || preset.data || dataPadrao(op);
+    $('relRo').value = rel?.ro || '';
+    $('relObs').value = rel?.obs || '';
+    montarCampos(op, rel?.valores || {});
+    verificarDuplicado();
+    abrir('modalRel');
+    // No computador o cursor já fica no campo de texto: basta Ctrl+V
+    if (!rel && matchMedia('(hover: hover)').matches) setTimeout(() => $('relTexto').focus(), 80);
+}
+
+function verificarDuplicado() {
+    const op = opAtual(), base = $('relBase').value, data = $('relData').value, box = $('relDuplicado');
+    const outro = op && base && data && db.releases.find(r => r.op_id === op.id && r.base === base && r.data === data && r !== relEditando);
+    if (!outro) { box.classList.add('hidden'); return null; }
+    box.innerHTML = `<span>${icone('i-alerta')} ${esc(base)} já tem release lançado em ${fmtBR(criarDataLocal(data))}.</span><button type="button" id="btnAbrirExistente">Abrir o existente</button>`;
+    box.classList.remove('hidden');
+    $('btnAbrirExistente').onclick = () => abrirFormRel(outro);
+    return outro;
+}
+['relBase', 'relData'].forEach(id => $(id).addEventListener('change', verificarDuplicado));
+$$('[data-dia]').forEach(b => b.addEventListener('click', () => { $('relData').value = somarDias(hojeISO, +b.dataset.dia); verificarDuplicado(); }));
+
+/* ----- Leitura automática do release colado ----- */
+const PARADAS = new Set(['de', 'da', 'do', 'das', 'dos', 'a', 'o', 'as', 'os', 'e', 'em', 'no', 'na', 'nos', 'nas', 'por', 'com', 'para', 's']);
+const palavras = s => normTexto(s).split(' ').filter(w => w && !PARADAS.has(w));
+function semelhanca(a, b) {
+    const A = new Set(palavras(a)), B = new Set(palavras(b));
+    if (!A.size || !B.size) return 0;
+    let inter = 0;
+    A.forEach(w => { if (B.has(w) || [...B].some(x => x.length > 4 && w.length > 4 && (x.startsWith(w.slice(0, 5)) || w.startsWith(x.slice(0, 5))))) inter++; });
+    return inter / Math.max(A.size, B.size);
+}
+
+function lerRelease(texto, op, bases) {
+    const res = { valores: {}, boprv: '', ro: '', data: '', base: '', naoLidos: [] };
+    let baseDoBoprv = '';
+    const usados = new Set();
+    const ros = [];
+    let secaoRO = false; // depois do título "REGISTROS DE OCORRÊNCIA", toda linha com nº/ano é RO
+    const nt = normTexto(texto);
+    // Base de reserva: nome de alguma base em qualquer parte do texto (o mais longo primeiro)
+    const baseNoTexto = bases.slice().sort((a, b) => b.length - a.length).find(b => { const n = normTexto(b); return n && (' ' + nt + ' ').includes(' ' + n + ' '); }) || '';
+    for (const bruta of String(texto).split(/\r?\n/)) {
+        const linha = bruta.replace(/[*_~]/g, ' ').trim();
+        const m = linha.match(/^[\s\-•·▪►✅☑️🔹🔸]*([^:：]+?)\s*[:：]\s*(.*)$/u);
+        if (!m) {
+            // Linhas sem "rótulo: valor" — título da seção de RO ou ROs listados um por linha
+            if (/ocorrencia|\bros?\b/.test(normTexto(linha))) secaoRO = true;
+            if (secaoRO) ros.push(...extrairROs(linha));
+            continue;
+        }
+        const rotulo = m[1].trim(), valor = m[2].trim(), nr = normTexto(rotulo);
+        if (!nr) { if (secaoRO) ros.push(...extrairROs(linha)); continue; }
+        // BOPRv: o valor é o nome da base
+        if (/\bboprv\b|\bbop\b|^base\b/.test(nr) && !/ocorrencia/.test(nr)) { if (!/^x+$/i.test(valor)) { res.boprv = valor; baseDoBoprv = casarBase(valor, bases); } continue; }
+        if (/^qtr\b|\bdata\b/.test(nr)) {
+            const d = valor.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
+            if (d) { const ano = d[3] ? (d[3].length === 2 ? '20' + d[3] : d[3]) : (op.inicio || hojeISO).slice(0, 4); const dt = criarDataLocal(`${d[1]}/${d[2]}/${ano}`); if (valida(dt)) res.data = paraISO(dt); }
+            continue;
+        }
+        if (/ocorrencia|\bros?\b/.test(nr)) { secaoRO = true; ros.push(...extrairROs(valor)); continue; }
+        if (!/\d/.test(valor)) { res.naoLidos.push(rotulo); continue; }
+        // Indicador: primeiro igualdade exata, depois a melhor semelhança
+        let alvo = op.indicadores.find(i => !usados.has(i.id) && normTexto(i.nome) === nr);
+        if (!alvo) {
+            let melhor = 0;
+            op.indicadores.forEach(i => { if (usados.has(i.id)) return; const s = semelhanca(i.nome, rotulo); if (s > melhor) { melhor = s; alvo = i; } });
+            if (melhor < 0.5) alvo = null;
+        }
+        if (!alvo) { res.naoLidos.push(rotulo); continue; }
+        usados.add(alvo.id);
+        res.valores[alvo.id] = parseValor(valor, alvo.dec);
+        secaoRO = false;
+    }
+    res.ro = [...new Set(ros)].join(', ');
+    res.base = baseDoBoprv || baseNoTexto;
+    return res;
+}
+
+function lerTexto() {
+    const op = opAtual(), txt = $('relTexto').value;
+    if (!txt.trim()) { $('relTexto').focus(); return; }
+    $('btnLer').classList.remove('hidden');
+    erroEm('relErro', '');
+    const r = lerRelease(txt, op, db.bases);
+    const lidos = Object.keys(r.valores);
+    let avisoBase = '';
+    if (r.base) {
+        if (!opBases(op).includes(r.base)) { preencherBases(r.base); avisoBase = ` · atenção: ${r.base} não está entre as bases desta operação`; }
+        $('relBase').value = r.base;
+    } else if (r.boprv) avisoBase = ` · BOPRv “${r.boprv}” não corresponde a nenhuma base cadastrada`;
+    if (r.data) {
+        if (r.data < op.inicio || r.data > op.fim) erroEm('relErro', `A data do QTR (${fmtBR(criarDataLocal(r.data))}) está fora do período da operação. Confira antes de salvar.`);
+        $('relData').value = r.data;
+    }
+    if (r.ro) $('relRo').value = r.ro;
+    lidos.forEach(id => {
+        const inp = $('v_' + id); if (!inp) return;
+        inp.value = mostrarValor(r.valores[id], inp.dataset.dec === '1');
+        const ind = inp.closest('.ind'); ind.classList.toggle('preenchido', !!r.valores[id]); ind.classList.add('lido');
+    });
+    verificarDuplicado();
+    const faltando = op.indicadores.filter(i => !lidos.includes(i.id)).map(i => i.nome);
+    const box = $('relLeitura');
+    if (!lidos.length) {
+        box.className = 'erro-form';
+        box.textContent = 'Nenhum indicador reconhecido. Confira se o texto segue o modelo do release (“Nome: valor”).';
+    } else {
+        box.className = faltando.length || r.naoLidos.length || avisoBase || !r.base ? 'alerta-form' : 'ok-form';
+        let msg = `${lidos.length} de ${op.indicadores.length} indicadores lidos`;
+        msg += r.base ? ` · ${r.base}` : ' · selecione a base';
+        msg += avisoBase;
+        if (r.data) msg += ` · QTR ${fmtBR(criarDataLocal(r.data))}`;
+        if (faltando.length) msg += `. Não vieram no texto: ${faltando.join(', ')}`;
+        if (r.naoLidos.length) msg += `. Linhas não reconhecidas: ${r.naoLidos.join(', ')}`;
+        box.textContent = msg + '.';
+    }
+    if (!r.base) $('relBase').focus({ preventScroll: true });
+}
+$('btnLer').addEventListener('click', lerTexto);
+// Colar manualmente no campo também preenche sozinho
+$('relTexto').addEventListener('paste', () => setTimeout(lerTexto, 0));
+// Ctrl+V em qualquer ponto da janela de lançamento (fora de outros campos) cola o release — sem pedir permissão
+document.addEventListener('paste', e => {
+    if ($('modalRel').classList.contains('hidden') || $('boxColar').classList.contains('hidden')) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    const txt = e.clipboardData?.getData('text/plain') || '';
+    if (!txt.trim()) return;
+    e.preventDefault();
+    $('relTexto').value = txt;
+    lerTexto();
+});
+$('btnColar').addEventListener('click', async () => {
+    let txt = '';
+    try { if (navigator.clipboard?.readText) txt = await navigator.clipboard.readText(); } catch (e) { txt = ''; }
+    if (txt && txt.trim()) { $('relTexto').value = txt; lerTexto(); return; }
+    // Sem permissão de leitura (ex.: arquivo aberto direto do WhatsApp): cola manual
+    $('relTexto').focus();
+    toast('Toque e segure no campo de texto e escolha “Colar”. O preenchimento é automático.', { ms: 6000 });
+});
+$('btnLimparTexto').addEventListener('click', () => { $('relTexto').value = ''; $('relLeitura').className = 'hidden'; $('btnLer').classList.add('hidden'); $('relTexto').focus(); });
+
+$('formRel').addEventListener('submit', async e => {
+    e.preventDefault();
+    const op = opAtual();
+    const base = $('relBase').value, data = $('relData').value;
+    if (!base) return erroEm('relErro', 'Selecione a Base Operacional.', $('relBase'));
+    if (!data) return erroEm('relErro', 'Informe a data do QTR.', $('relData'));
+    if (data < op.inicio || data > op.fim) return erroEm('relErro', `A data deve estar entre ${fmtBR(op._ini)} e ${fmtBR(op._fim)}.`, $('relData'));
+    const dup = verificarDuplicado();
+    if (dup && !(await confirmar({ titulo: 'Release repetido', texto: `${base} já tem release em ${fmtBR(criarDataLocal(data))}. Salvar outro mesmo assim? (Os valores serão somados no consolidado.)`, ok: 'Salvar outro' }))) return;
+    const valores = {};
+    op.indicadores.forEach(i => { const inp = $('v_' + i.id); valores[i.id] = inp ? parseValor(inp.value, i.dec) : 0; });
+    // Preserva valores de indicadores que foram removidos da operação
+    if (relEditando) Object.entries(relEditando.valores).forEach(([k, v]) => { if (!(k in valores)) valores[k] = v; });
+    erroEm('relErro', '');
+    const release = { id: relEditando?.id || novoId('r_'), op_id: op.id, base, data, boprv: base, ro: $('relRo').value.trim(), valores, obs: $('relObs').value.trim() };
+    const btn = $('btnSalvarRel'); btn.disabled = true;
+    const editando = !!relEditando;
+    try {
+        await gravar({ acao: 'salvarRelease', release });
+        fechar('modalRel');
+        const restantes = pendencias(op).find(p => p.data === data)?.faltam.length ?? 0;
+        toast(editando ? 'Release atualizado.' : `${base} lançado · ${restantes ? `faltam ${restantes} bases neste dia` : 'dia completo!'}`, editando ? {} : { acao: 'Lançar outro', fn: () => abrirFormRel(null, { data }) });
+    } catch (err) { erroEm('relErro', `Não foi possível salvar: ${err.message}`); }
+    finally { btn.disabled = false; }
+});
+
+$('btnExcluirRel').addEventListener('click', async () => {
+    const r = relEditando; if (!r) return;
+    const ok = await confirmar({ titulo: 'Excluir release', texto: `Remover o release de ${r.base} em ${fmtBR(criarDataLocal(r.data))}?`, ok: 'Excluir', perigo: true });
+    if (!ok) return;
+    try { await gravar({ acao: 'excluirRelease', id: r.id }); fechar('modalRel'); toast('Release excluído.'); }
+    catch (e) { toast(`Falha ao excluir: ${e.message}`); }
+});
+
+/* ========= Bases ========= */
+$('btnBases').addEventListener('click', () => { $('basesTexto').value = db.bases.join('\n'); erroEm('basesErro', ''); abrir('modalBases'); });
+$('formBases').addEventListener('submit', async e => {
+    e.preventDefault();
+    const bases = [...new Set($('basesTexto').value.split('\n').map(s => s.trim()).filter(Boolean))];
+    if (!bases.length) return erroEm('basesErro', 'Informe ao menos uma base.', $('basesTexto'));
+    const btn = $('btnSalvarBases'); btn.disabled = true;
+    try { await gravar({ acao: 'salvarBases', bases }); fechar('modalBases'); toast(`${bases.length} bases salvas.`); }
+    catch (err) { erroEm('basesErro', `Não foi possível salvar: ${err.message}`); }
+    finally { btn.disabled = false; }
+});
+
+/* ========= Rolagem e atualização ========= */
+let ultimoY = window.scrollY, rafRol = 0;
+window.addEventListener('scroll', () => {
+    if (rafRol) return;
+    rafRol = requestAnimationFrame(() => {
+        rafRol = 0;
+        const y = window.scrollY;
+        if (y > 140 && y > ultimoY + 6) $('fab').classList.add('compacto');
+        else if (y < ultimoY - 6 || y <= 140) $('fab').classList.remove('compacto');
+        ultimoY = y;
+    });
+}, { passive: true });
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && !MODO_LOCAL && Date.now() - ultimaSync > 5 * 60 * 1000 && !document.querySelector('.overlay:not(.hidden)')) carregarDados({ silencioso: true });
+});
+window.addEventListener('online', () => carregarDados({ silencioso: true }));
+window.addEventListener('offline', () => setStatus('off', 'Sem conexão · dados salvos'));
+
+/* ========= Início ========= */
+(function iniciar() {
+    $('avisoLocal').classList.toggle('hidden', !MODO_LOCAL);
+    let temCache = false;
+    if (!MODO_LOCAL) {
+        try { const c = localStorage.getItem(CACHE_KEY); if (c) { processarDados(JSON.parse(c)); temCache = true; setStatus('sync', 'Dados salvos · atualizando…'); } } catch (e) { }
+    }
+    if (!temCache) renderSkeleton();
+    carregarDados({ silencioso: temCache });
+})();
+</script>
+</body>
+</html>
